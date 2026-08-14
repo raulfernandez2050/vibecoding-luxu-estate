@@ -1,14 +1,52 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { FeaturedCollection } from '@/app/data/mockProperties';
 
 interface CollectionCardProps {
-  collection: FeaturedCollection;
+  collection: FeaturedCollection & { is_featured?: boolean };
 }
 
 export default function CollectionCard({ collection }: CollectionCardProps) {
+  const router = useRouter();
   const [isFavorite, setIsFavorite] = useState(false);
+  const [isFeatured, setIsFeatured] = useState(
+    collection.is_featured !== undefined ? collection.is_featured : true
+  );
+  const [isUpdatingFeatured, setIsUpdatingFeatured] = useState(false);
+
+  const handleToggleFeatured = async (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (isUpdatingFeatured) return;
+
+    const newFeaturedState = !isFeatured;
+    setIsFeatured(newFeaturedState);
+    setIsUpdatingFeatured(true);
+
+    try {
+      const res = await fetch('/api/properties/toggle-featured', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: collection.id,
+          is_featured: newFeaturedState,
+        }),
+      });
+
+      if (!res.ok) {
+        setIsFeatured(!newFeaturedState);
+        console.error('Failed to update featured status');
+      } else {
+        router.refresh();
+      }
+    } catch (err) {
+      setIsFeatured(!newFeaturedState);
+      console.error('Error toggling featured status:', err);
+    } finally {
+      setIsUpdatingFeatured(false);
+    }
+  };
 
   return (
     <div className="group relative rounded-xl overflow-hidden shadow-soft bg-white dark:bg-white/5 cursor-pointer">
@@ -19,25 +57,49 @@ export default function CollectionCard({ collection }: CollectionCardProps) {
           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
         />
         <div className="absolute top-4 left-4 bg-white/90 dark:bg-black/80 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider text-nordic-dark dark:text-white">
-          {collection.badge}
+          {collection.badge || 'FEATURED'}
         </div>
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            setIsFavorite(!isFavorite);
-          }}
-          className={`absolute top-4 right-4 w-10 h-10 rounded-full backdrop-blur-sm flex items-center justify-center transition-all cursor-pointer ${
-            isFavorite
-              ? 'bg-mosque text-white'
-              : 'bg-white/90 dark:bg-black/60 text-nordic-dark dark:text-white hover:bg-mosque hover:text-white'
-          }`}
-          aria-label="Save to favorites"
-        >
-          <span className="material-icons text-xl">
-            {isFavorite ? 'favorite' : 'favorite_border'}
-          </span>
-        </button>
+
+        {/* Action Buttons */}
+        <div className="absolute top-4 right-4 flex items-center gap-2">
+          {/* Featured Toggle Button */}
+          <button
+            type="button"
+            onClick={handleToggleFeatured}
+            disabled={isUpdatingFeatured}
+            title={isFeatured ? 'Remove from Featured' : 'Mark as Featured'}
+            className={`w-10 h-10 rounded-full backdrop-blur-sm flex items-center justify-center transition-all cursor-pointer ${
+              isFeatured
+                ? 'bg-amber-500 text-white shadow-md shadow-amber-500/30'
+                : 'bg-white/90 dark:bg-black/60 text-nordic-dark dark:text-white hover:bg-amber-500 hover:text-white'
+            } ${isUpdatingFeatured ? 'opacity-50 cursor-wait' : ''}`}
+            aria-label="Toggle featured"
+          >
+            <span className="material-icons text-xl">
+              {isFeatured ? 'star' : 'star_border'}
+            </span>
+          </button>
+
+          {/* Favorite Button */}
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setIsFavorite(!isFavorite);
+            }}
+            className={`w-10 h-10 rounded-full backdrop-blur-sm flex items-center justify-center transition-all cursor-pointer ${
+              isFavorite
+                ? 'bg-mosque text-white'
+                : 'bg-white/90 dark:bg-black/60 text-nordic-dark dark:text-white hover:bg-mosque hover:text-white'
+            }`}
+            aria-label="Save to favorites"
+          >
+            <span className="material-icons text-xl">
+              {isFavorite ? 'favorite' : 'favorite_border'}
+            </span>
+          </button>
+        </div>
+
         <div className="absolute bottom-0 inset-x-0 h-1/2 bg-gradient-to-t from-black/60 to-transparent opacity-60"></div>
       </div>
       <div className="p-6 relative">

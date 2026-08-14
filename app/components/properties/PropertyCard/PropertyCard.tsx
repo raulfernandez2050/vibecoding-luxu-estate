@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import { Property } from '@/app/data/mockProperties';
 
 interface PropertyCardProps {
@@ -8,10 +9,45 @@ interface PropertyCardProps {
 }
 
 export default function PropertyCard({ property }: PropertyCardProps) {
+  const router = useRouter();
   const [isFavorite, setIsFavorite] = useState(false);
+  const [isFeatured, setIsFeatured] = useState(Boolean(property.is_featured));
+  const [isUpdatingFeatured, setIsUpdatingFeatured] = useState(false);
 
   const badgeBg =
     property.type === 'FOR RENT' ? 'bg-mosque/90' : 'bg-nordic-dark/90';
+
+  const handleToggleFeatured = async (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (isUpdatingFeatured) return;
+
+    const newFeaturedState = !isFeatured;
+    setIsFeatured(newFeaturedState);
+    setIsUpdatingFeatured(true);
+
+    try {
+      const res = await fetch('/api/properties/toggle-featured', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          id: property.id,
+          is_featured: newFeaturedState,
+        }),
+      });
+
+      if (!res.ok) {
+        setIsFeatured(!newFeaturedState);
+        console.error('Failed to update featured status');
+      } else {
+        router.refresh();
+      }
+    } catch (err) {
+      setIsFeatured(!newFeaturedState);
+      console.error('Error toggling featured status:', err);
+    } finally {
+      setIsUpdatingFeatured(false);
+    }
+  };
 
   return (
     <article
@@ -25,23 +61,48 @@ export default function PropertyCard({ property }: PropertyCardProps) {
           src={property.image}
           className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
         />
-        <button
-          type="button"
-          onClick={(e) => {
-            e.stopPropagation();
-            setIsFavorite(!isFavorite);
-          }}
-          className={`absolute top-3 right-3 p-2 rounded-full transition-colors cursor-pointer ${
-            isFavorite
-              ? 'bg-mosque text-white'
-              : 'bg-white/90 dark:bg-black/50 text-nordic-dark dark:text-white hover:bg-mosque hover:text-white'
-          }`}
-          aria-label="Save to favorites"
-        >
-          <span className="material-icons text-lg">
-            {isFavorite ? 'favorite' : 'favorite_border'}
-          </span>
-        </button>
+
+        {/* Action Buttons */}
+        <div className="absolute top-3 right-3 flex items-center gap-1.5">
+          {/* Featured Toggle Button */}
+          <button
+            type="button"
+            onClick={handleToggleFeatured}
+            disabled={isUpdatingFeatured}
+            title={isFeatured ? 'Remove from Featured' : 'Mark as Featured'}
+            className={`p-2 rounded-full backdrop-blur-md transition-all cursor-pointer ${
+              isFeatured
+                ? 'bg-amber-500 text-white shadow-md shadow-amber-500/30'
+                : 'bg-white/90 dark:bg-black/50 text-nordic-dark dark:text-white hover:bg-amber-500 hover:text-white'
+            } ${isUpdatingFeatured ? 'opacity-50 cursor-wait' : ''}`}
+            aria-label="Toggle featured"
+          >
+            <span className="material-icons text-lg block">
+              {isFeatured ? 'star' : 'star_border'}
+            </span>
+          </button>
+
+          {/* Favorite Button */}
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              setIsFavorite(!isFavorite);
+            }}
+            className={`p-2 rounded-full backdrop-blur-md transition-colors cursor-pointer ${
+              isFavorite
+                ? 'bg-mosque text-white'
+                : 'bg-white/90 dark:bg-black/50 text-nordic-dark dark:text-white hover:bg-mosque hover:text-white'
+            }`}
+            aria-label="Save to favorites"
+          >
+            <span className="material-icons text-lg block">
+              {isFavorite ? 'favorite' : 'favorite_border'}
+            </span>
+          </button>
+        </div>
+
+        {/* Type Badge */}
         <div
           className={`absolute bottom-3 left-3 ${badgeBg} text-white text-xs font-bold px-2 py-1 rounded`}
         >

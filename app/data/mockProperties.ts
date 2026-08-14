@@ -26,6 +26,7 @@ export interface Property {
   image: string;
   alt: string;
   visibility?: string;
+  is_featured?: boolean;
 }
 
 export const featuredCollections: FeaturedCollection[] = [

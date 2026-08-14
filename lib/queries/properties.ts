@@ -101,3 +101,21 @@ export async function getFeaturedCollections(): Promise<Property[]> {
 
   return (data as Property[]) ?? [];
 }
+
+export async function togglePropertyFeatured(
+  id: string,
+  isFeatured: boolean
+): Promise<boolean> {
+  const { error } = await supabase
+    .from('properties')
+    .update({ is_featured: isFeatured })
+    .eq('id', id);
+
+  if (error) {
+    console.error('Error updating property featured status:', error);
+    return false;
+  }
+
+  return true;
+}
+

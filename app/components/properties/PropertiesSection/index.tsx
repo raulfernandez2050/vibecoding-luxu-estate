@@ -192,6 +192,7 @@ export function PropertiesSection({
                 area: property.area,
                 image: property.image,
                 alt: property.alt,
+                is_featured: property.is_featured,
               }}
             />
           ))}

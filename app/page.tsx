@@ -68,25 +68,40 @@ export default async function Home({
             </a>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-            {featuredCollections.map((collection) => (
-              <CollectionCard
-                key={collection.id}
-                collection={{
-                  id: collection.id,
-                  title: collection.title,
-                  location: collection.location,
-                  price: collection.price,
-                  badge: collection.badge ?? '',
-                  beds: collection.beds,
-                  baths: collection.baths,
-                  area: collection.area,
-                  image: collection.image,
-                  alt: collection.alt,
-                }}
-              />
-            ))}
-          </div>
+          {featuredCollections.length === 0 ? (
+            <div className="p-8 text-center bg-white dark:bg-white/5 rounded-2xl border border-dashed border-nordic-dark/10 dark:border-white/10">
+              <span className="material-icons text-3xl text-amber-500 mb-2 block">
+                star_outline
+              </span>
+              <p className="text-nordic-dark dark:text-white font-medium text-sm">
+                No featured properties assigned yet.
+              </p>
+              <p className="text-nordic-muted text-xs mt-1">
+                Click the star icon on any property below to feature it here!
+              </p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              {featuredCollections.map((collection) => (
+                <CollectionCard
+                  key={collection.id}
+                  collection={{
+                    id: collection.id,
+                    title: collection.title,
+                    location: collection.location,
+                    price: collection.price,
+                    badge: collection.badge ?? 'FEATURED',
+                    beds: collection.beds,
+                    baths: collection.baths,
+                    area: collection.area,
+                    image: collection.image,
+                    alt: collection.alt,
+                    is_featured: collection.is_featured,
+                  }}
+                />
+              ))}
+            </div>
+          )}
         </section>
 
         {/* New in Market — Server Paginated */}
