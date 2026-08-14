@@ -1,19 +1,56 @@
 'use client';
 
-interface HeroSectionProps {
-  selectedCategory: string;
-  onSelectCategory: (category: string) => void;
-  searchQuery: string;
-  onSearchChange: (query: string) => void;
-}
+import { useRouter, usePathname, useSearchParams } from 'next/navigation';
+import { useCallback, useTransition, useState, useEffect } from 'react';
 
-export default function HeroSection({
-  selectedCategory,
-  onSelectCategory,
-  searchQuery,
-  onSearchChange,
-}: HeroSectionProps) {
-  const categories = ['All', 'House', 'Apartment', 'Villa', 'Penthouse'];
+const CATEGORIES = ['All', 'House', 'Apartment', 'Villa', 'Penthouse'];
+
+export default function HeroSection() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const [, startTransition] = useTransition();
+
+  const currentType = searchParams.get('type') ?? 'All';
+  const currentSearch = searchParams.get('q') ?? '';
+
+  const [searchInput, setSearchInput] = useState(currentSearch);
+
+  // Sync input when URL changes (e.g., back navigation)
+  useEffect(() => {
+    setSearchInput(currentSearch);
+  }, [currentSearch]);
+
+  const updateParams = useCallback(
+    (updates: Record<string, string>) => {
+      const params = new URLSearchParams(searchParams.toString());
+      Object.entries(updates).forEach(([key, val]) => {
+        if (val === '' || val === 'All') {
+          params.delete(key);
+        } else {
+          params.set(key, val);
+        }
+      });
+      params.delete('page'); // reset pagination on filter change
+      startTransition(() => {
+        router.push(`${pathname}?${params.toString()}`);
+      });
+    },
+    [router, pathname, searchParams]
+  );
+
+  // Debounced search
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      updateParams({ q: searchInput });
+    }, 400);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [searchInput]);
+
+  const handleCategoryClick = (cat: string) => {
+    updateParams({ type: cat });
+  };
 
   return (
     <section className="py-12 md:py-16">
@@ -37,11 +74,12 @@ export default function HeroSection({
             className="block w-full pl-12 pr-4 py-4 rounded-xl border-none bg-white dark:bg-white/5 text-nordic-dark dark:text-white shadow-soft placeholder-nordic-muted/60 focus:ring-2 focus:ring-mosque focus:bg-white dark:focus:bg-white/10 transition-all text-lg outline-none"
             placeholder="Search by city, neighborhood, or address..."
             type="text"
-            value={searchQuery}
-            onChange={(e) => onSearchChange(e.target.value)}
+            value={searchInput}
+            onChange={(e) => setSearchInput(e.target.value)}
           />
           <button
             type="button"
+            onClick={() => updateParams({ q: searchInput })}
             className="absolute inset-y-2 right-2 px-6 bg-mosque hover:bg-mosque/90 text-white font-medium rounded-lg transition-colors flex items-center justify-center shadow-lg shadow-mosque/20 cursor-pointer"
           >
             Search
@@ -49,13 +87,13 @@ export default function HeroSection({
         </div>
 
         <div className="flex items-center justify-center gap-3 overflow-x-auto hide-scroll py-2 px-4 -mx-4">
-          {categories.map((cat) => {
-            const isSelected = selectedCategory === cat;
+          {CATEGORIES.map((cat) => {
+            const isSelected = currentType === cat || (cat === 'All' && currentType === 'All');
             return (
               <button
                 key={cat}
                 type="button"
-                onClick={() => onSelectCategory(cat)}
+                onClick={() => handleCategoryClick(cat)}
                 className={`whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition-all cursor-pointer ${
                   isSelected
                     ? 'bg-nordic-dark text-white shadow-lg shadow-nordic-dark/10 transition-transform hover:-translate-y-0.5'
