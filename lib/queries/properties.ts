@@ -17,6 +17,17 @@ export interface Property {
   is_featured: boolean;
   badge: string | null;
   created_at: string;
+  // Detail-page fields
+  slug: string | null;
+  images: string[] | null;
+  description: string | null;
+  amenities: string[] | null;
+  garage: number | null;
+  latitude: number | null;
+  longitude: number | null;
+  agent_name: string | null;
+  agent_title: string | null;
+  agent_avatar: string | null;
 }
 
 export interface GetPropertiesParams {
@@ -119,3 +130,17 @@ export async function togglePropertyFeatured(
   return true;
 }
 
+export async function getPropertyBySlug(slug: string): Promise<Property | null> {
+  const { data, error } = await supabase
+    .from('properties')
+    .select('*')
+    .eq('slug', slug)
+    .single();
+
+  if (error) {
+    console.error('Error fetching property by slug:', error);
+    return null;
+  }
+
+  return data as Property;
+}
