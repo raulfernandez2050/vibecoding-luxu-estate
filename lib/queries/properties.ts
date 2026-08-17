@@ -1,4 +1,5 @@
 import { supabase } from '@/lib/supabase';
+import { newProperties, featuredCollections as mockFeaturedCollections } from '@/app/data/mockProperties';
 
 export interface Property {
   id: string;
@@ -216,15 +217,73 @@ export async function getFeaturedCollections(): Promise<Property[]> {
     .from('properties')
     .select('*')
     .eq('is_featured', true)
-    .order('created_at', { ascending: true });
+    .order('created_at', { ascending: true })
+    .limit(2);
 
-  if (error) {
-    console.error('Error fetching featured collections:', error);
-    return [];
+  if (error || !data || data.length === 0) {
+    const featuredMocks = newProperties.filter((p) => p.is_featured);
+    if (featuredMocks.length > 0) {
+      return featuredMocks.slice(0, 2).map((mock) => ({
+        id: mock.id,
+        title: mock.title,
+        location: mock.location,
+        price: mock.price,
+        period: mock.period ?? null,
+        type: mock.type,
+        category: mock.category,
+        property_type: mock.propertyType,
+        beds: mock.beds,
+        baths: mock.baths,
+        area: mock.area,
+        images: mock.images,
+        alt: mock.alt,
+        is_featured: true,
+        badge: 'FEATURED',
+        created_at: new Date().toISOString(),
+        slug: mock.slug ?? mock.id,
+        description: null,
+        amenities: null,
+        garage: null,
+        latitude: null,
+        longitude: null,
+        agent_name: null,
+        agent_title: null,
+        agent_avatar: null,
+      }));
+    }
+
+    return mockFeaturedCollections.slice(0, 2).map((col) => ({
+      id: col.id,
+      title: col.title,
+      location: col.location,
+      price: col.price,
+      period: null,
+      type: 'FOR SALE',
+      category: 'buy',
+      property_type: 'Villa',
+      beds: col.beds,
+      baths: col.baths,
+      area: col.area,
+      images: col.images,
+      alt: col.alt,
+      is_featured: true,
+      badge: col.badge,
+      created_at: new Date().toISOString(),
+      slug: col.slug ?? col.id,
+      description: null,
+      amenities: null,
+      garage: null,
+      latitude: null,
+      longitude: null,
+      agent_name: null,
+      agent_title: null,
+      agent_avatar: null,
+    }));
   }
 
-  return (data as Property[]) ?? [];
+  return (data as Property[]).slice(0, 2);
 }
+
 
 export async function togglePropertyFeatured(
   id: string,
@@ -242,8 +301,6 @@ export async function togglePropertyFeatured(
 
   return true;
 }
-
-import { newProperties } from '@/app/data/mockProperties';
 
 export async function getPropertyBySlug(slug: string): Promise<Property | null> {
   const { data, error } = await supabase
@@ -289,6 +346,43 @@ export async function getPropertyBySlug(slug: string): Promise<Property | null> 
         agent_avatar: null,
       };
     }
+
+    const featuredMock = mockFeaturedCollections.find(
+      (c) =>
+        c.slug === slug ||
+        c.id === slug ||
+        c.title.toLowerCase().replace(/[^a-z0-9]+/g, '-') === slug
+    );
+    if (featuredMock) {
+      return {
+        id: featuredMock.id,
+        title: featuredMock.title,
+        location: featuredMock.location,
+        price: featuredMock.price,
+        period: null,
+        type: 'FOR SALE',
+        category: 'buy',
+        property_type: 'Villa',
+        beds: featuredMock.beds,
+        baths: featuredMock.baths,
+        area: featuredMock.area,
+        images: featuredMock.images,
+        alt: featuredMock.alt,
+        is_featured: true,
+        badge: featuredMock.badge,
+        created_at: new Date().toISOString(),
+        slug: featuredMock.slug ?? slug,
+        description: null,
+        amenities: null,
+        garage: null,
+        latitude: null,
+        longitude: null,
+        agent_name: null,
+        agent_title: null,
+        agent_avatar: null,
+      };
+    }
+
     console.error('Error fetching property by slug:', error);
     return null;
   }
@@ -303,6 +397,8 @@ export async function getAllPropertySlugs(): Promise<string[]> {
 
   const dbSlugs = (data ?? []).map((p) => p.slug).filter((s): s is string => !!s);
   const mockSlugs = newProperties.map((p) => p.slug || p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'));
+  const featuredSlugs = mockFeaturedCollections.map((c) => c.slug || c.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'));
 
-  return Array.from(new Set([...dbSlugs, ...mockSlugs]));
+  return Array.from(new Set([...dbSlugs, ...mockSlugs, ...featuredSlugs]));
 }
+

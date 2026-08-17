@@ -59,6 +59,21 @@ export default async function Home({
       getFeaturedCollections(),
     ]);
 
+  const hasActiveFilter = Boolean(
+
+    searchQuery.trim() ||
+    location.trim() ||
+    (propertyType && propertyType !== 'All') ||
+    (marketTab && marketTab !== 'All') ||
+    minPrice ||
+    maxPrice ||
+    minBeds ||
+    minBaths ||
+    (amenities && amenities.length > 0) ||
+    page > 1
+  );
+
+  const displayedFeatured = featuredCollections.slice(0, 2);
 
   return (
     <div className="min-h-screen bg-background-light dark:bg-background-dark text-nordic-dark dark:text-white selection:bg-mosque selection:text-white">
@@ -67,62 +82,65 @@ export default async function Home({
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
         <HeroSection />
 
-        {/* Featured Collections Section */}
-        <section className="mb-16">
-          <div className="flex items-end justify-between mb-8">
-            <div>
-              <h2 className="text-2xl font-light text-nordic-dark dark:text-white">
-                Featured Collections
-              </h2>
-              <p className="text-nordic-muted mt-1 text-sm">
-                Curated properties for the discerning eye.
-              </p>
+        {/* Featured Collections Section — Hidden when filters or search are applied */}
+        {!hasActiveFilter && (
+          <section className="mb-16">
+            <div className="flex items-end justify-between mb-8">
+              <div>
+                <h2 className="text-2xl font-light text-nordic-dark dark:text-white">
+                  Featured Collections
+                </h2>
+                <p className="text-nordic-muted mt-1 text-sm">
+                  Curated properties for the discerning eye.
+                </p>
+              </div>
+              <a
+                href="#"
+                className="hidden sm:flex items-center gap-1 text-sm font-medium text-mosque hover:opacity-70 transition-opacity"
+              >
+                View all{' '}
+                <span className="material-icons text-sm">arrow_forward</span>
+              </a>
             </div>
-            <a
-              href="#"
-              className="hidden sm:flex items-center gap-1 text-sm font-medium text-mosque hover:opacity-70 transition-opacity"
-            >
-              View all{' '}
-              <span className="material-icons text-sm">arrow_forward</span>
-            </a>
-          </div>
 
-          {featuredCollections.length === 0 ? (
-            <div className="p-8 text-center bg-white dark:bg-white/5 rounded-2xl border border-dashed border-nordic-dark/10 dark:border-white/10">
-              <span className="material-icons text-3xl text-amber-500 mb-2 block">
-                star_outline
-              </span>
-              <p className="text-nordic-dark dark:text-white font-medium text-sm">
-                No featured properties assigned yet.
-              </p>
-              <p className="text-nordic-muted text-xs mt-1">
-                Click the star icon on any property below to feature it here!
-              </p>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              {featuredCollections.map((collection) => (
-                <CollectionCard
-                  key={collection.id}
-                  collection={{
-                    id: collection.id,
-                    title: collection.title,
-                    location: collection.location,
-                    price: collection.price,
-                    badge: collection.badge ?? 'FEATURED',
-                    beds: collection.beds,
-                    baths: collection.baths,
-                    area: collection.area,
-                    images: collection.images,
-                    alt: collection.alt,
-                    is_featured: collection.is_featured,
-                    slug: collection.slug,
-                  }}
-                />
-              ))}
-            </div>
-          )}
-        </section>
+            {displayedFeatured.length === 0 ? (
+              <div className="p-8 text-center bg-white dark:bg-white/5 rounded-2xl border border-dashed border-nordic-dark/10 dark:border-white/10">
+                <span className="material-icons text-3xl text-amber-500 mb-2 block">
+                  star_outline
+                </span>
+                <p className="text-nordic-dark dark:text-white font-medium text-sm">
+                  No featured properties assigned yet.
+                </p>
+                <p className="text-nordic-muted text-xs mt-1">
+                  Click the star icon on any property below to feature it here!
+                </p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                {displayedFeatured.map((collection) => (
+                  <CollectionCard
+                    key={collection.id}
+                    collection={{
+                      id: collection.id,
+                      title: collection.title,
+                      location: collection.location,
+                      price: collection.price,
+                      badge: collection.badge ?? 'FEATURED',
+                      beds: collection.beds,
+                      baths: collection.baths,
+                      area: collection.area,
+                      images: collection.images,
+                      alt: collection.alt,
+                      is_featured: collection.is_featured,
+                      slug: collection.slug,
+                    }}
+                  />
+                ))}
+              </div>
+            )}
+          </section>
+        )}
+
 
         {/* New in Market — Server Paginated */}
         <PropertiesSection
