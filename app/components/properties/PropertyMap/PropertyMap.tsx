@@ -3,7 +3,6 @@
 import { useEffect } from 'react';
 import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import L from 'leaflet';
-import 'leaflet/dist/leaflet.css';
 
 // Fix Leaflet's default icon path issue with webpack/next
 delete (L.Icon.Default.prototype as unknown as Record<string, unknown>)._getIconUrl;
@@ -41,7 +40,7 @@ export default function PropertyMap({ latitude, longitude, title, location }: Pr
       center={[latitude, longitude]}
       zoom={14}
       scrollWheelZoom={false}
-      style={{ height: '100%', width: '100%', minHeight: '220px', borderRadius: '0.5rem' }}
+      style={{ height: '100%', width: '100%', minHeight: '260px' }}
     >
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'

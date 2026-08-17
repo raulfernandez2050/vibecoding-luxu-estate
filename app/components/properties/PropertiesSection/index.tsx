@@ -190,9 +190,10 @@ export function PropertiesSection({
                 beds: property.beds,
                 baths: property.baths,
                 area: property.area,
-                image: property.image,
+                images: property.images,
                 alt: property.alt,
                 is_featured: property.is_featured,
+                slug: property.slug,
               }}
             />
           ))}

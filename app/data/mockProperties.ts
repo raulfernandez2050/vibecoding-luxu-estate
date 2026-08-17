@@ -7,8 +7,9 @@ export interface FeaturedCollection {
   beds: number;
   baths: number;
   area: string;
-  image: string;
+  images: string[];
   alt: string;
+  slug?: string | null;
 }
 
 export interface Property {
@@ -23,11 +24,20 @@ export interface Property {
   beds: number;
   baths: number;
   area: string;
-  image: string;
+  images: string[];
   alt: string;
   visibility?: string;
   is_featured?: boolean;
+  slug?: string | null;
 }
+
+const COMMON_GALLERY_IMAGES = [
+  'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
+  'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80',
+  'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
+  'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80',
+  'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80',
+];
 
 export const featuredCollections: FeaturedCollection[] = [
   {
@@ -39,7 +49,12 @@ export const featuredCollections: FeaturedCollection[] = [
     beds: 5,
     baths: 4.5,
     area: '4,200 m²',
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCra-FKp81t0_OM8bWD55m2o9OOSnR_v7D0UilyExMImxyIcr9tIMZ2Py3HcC0ra_MtSsBkduMcwxUNKI9_iSXFFr_YRON1SF9hNM3fcYy-uG7N7uusL0Z367WINi1V7_GwfNQx-gsbUqLtzVi4ivFyqFQGb4qBs79bALeSFb6i3_ZnJnI1VVrN-VeZYHjfYyQI5C6zy90N3uxWZpwzIBhNoUDKKQjQ8EOEYPoyPTzhnh6b6AS3dkkFJ8t4xSDC6qjhMrQUoUPnAeM',
+    images: [
+      'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80',
+      COMMON_GALLERY_IMAGES[0],
+      COMMON_GALLERY_IMAGES[1],
+      COMMON_GALLERY_IMAGES[2],
+    ],
     alt: 'Luxury modern villa exterior with pool',
   },
   {
@@ -51,7 +66,12 @@ export const featuredCollections: FeaturedCollection[] = [
     beds: 3,
     baths: 3,
     area: '2,100 m²',
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDurAGHzg_fpQxFal-obkFVy1Q3WLPdueAQpz0itcQiRV-WfvulnBEDJbNeV8J06q4mX7PTtXYVJjX4-mHVr_khZLZxQ_s8f6fruGqzeqALyMu8wEHRK1EsOs9f4_jPmS7FxcdzrDkR88Wz0GjaPLXkTZRoJQfur59rxYRLi-WYcW-VU_gKS39CPLOMlftvqGvW0IOk5tXgst5mJ4WQM-ICN4vkdel9ido9YFUQga0OI10i6NSe5W4owt33-2YRi_b_ltdZW2QZC5s',
+    images: [
+      'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80',
+      COMMON_GALLERY_IMAGES[3],
+      COMMON_GALLERY_IMAGES[4],
+      COMMON_GALLERY_IMAGES[0],
+    ],
     alt: 'Modern interior living room with view',
   },
 ];
@@ -59,6 +79,7 @@ export const featuredCollections: FeaturedCollection[] = [
 export const newProperties: Property[] = [
   {
     id: 'prop-1',
+    slug: 'modern-family-home',
     title: 'Modern Family Home',
     location: '123 Pine St, Seattle',
     price: '$850,000',
@@ -68,11 +89,17 @@ export const newProperties: Property[] = [
     beds: 3,
     baths: 2,
     area: '120m²',
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuDuQ9M7U6euA6_cXmYuXnej-N5IuawAW8ds-4G1mzfqmiBc13qXsPhf9_j_zTB8gfEunrBHo8xMsxYwCw_pl8fsxbxRkmyvLR1N9Tiye5ZJG7fwlLn9MwyBanXYhE0emGwp59es1FEyQTRQbmXLUKO74Yj34ZHqrqIkOtMKhP8CmRFvfoHT5LAe10105vUhKNkxIBvtt530nfLigSUTemOOcJMVNmsgactntRJUwOBU_TZzND7BYtDklr8uZcNYlQOK5U74-ufIf-E',
+    images: [
+      'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Modern white house facade',
   },
   {
     id: 'prop-2',
+    slug: 'urban-loft',
     title: 'Urban Loft',
     location: '456 Elm Ave, Portland',
     price: '$3,200',
@@ -83,11 +110,17 @@ export const newProperties: Property[] = [
     beds: 1,
     baths: 1,
     area: '85m²',
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuB4zNatD3vePhIZAi6OHHJKmamYSgeBNSKjEt32tvkkf4s6aBXCF8R4LNfDfPa9leA0t6N1OKOcP358WwZrnosbCBxSM7EaY2_P7qkx3MinRgmHQn7RvleNTwy8cLigMoR3iv0u83chBVbZYI6BcNMcqv80W-l1pIUgIWZcDIXEqtUatrsojSGfM0lTNDZpkBntBUkRY6NB4ZUymYNYvTHXKbO8NZ6N6uoyuuHqcaRWKzHCNXkOR3p-_EVFAHR8QwijIY_m1mefPZ4',
+    images: [
+      'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1567496898669-ee935f5f647a?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Stylish apartment living room',
   },
   {
     id: 'prop-3',
+    slug: 'highland-retreat',
     title: 'Highland Retreat',
     location: '789 Mountain Rd, Bend',
     price: '$620,000',
@@ -97,11 +130,17 @@ export const newProperties: Property[] = [
     beds: 2,
     baths: 2,
     area: '98m²',
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuARQWC19e7mleUpjb8CWLztEv_svJeRFOaC2i-9r9GctFuX5Barzhfai9wNM1WW8bcGlqdFM32d3KPf7SItom5ijdHOz5rGGQPeT7PlWs8-y9LkfcsHLQqsLxalhxP94XJo76_mAMp7T2dVj3hPKHNzTDLLiS6ujSdSsyo3onxQthp4ZkVE8op92gyTLUUucaGaxO8vJvyhH3HuWB07EPqT1WsW0lr9Of5lUPonjG9eiqE1XiJXTqzXUZQt5JorfPwCO1MioZA_Zro',
+    images: [
+      'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Cabin in the woods exterior',
   },
   {
     id: 'prop-4',
+    slug: 'sea-view-penthouse',
     title: 'Sea View Penthouse',
     location: '321 Ocean Dr, Miami',
     price: '$4,500',
@@ -112,11 +151,17 @@ export const newProperties: Property[] = [
     beds: 3,
     baths: 3,
     area: '180m²',
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBGq4Phm0uDzCnjHAsnWpYTBVpOds_M6iOsJuRQQA5eUZHkztGgtc7eh_OE6wBeyW1-iZh7yyhROnvvmqkAZ9tyAWFGXk0FG52zU4kZ_EDLA0U0cRszy7byNXTeWe0_hS53SYmtCTEV8Y1AM-WxiIC38UMa15QwFDjXtCGQOxoh35K0Ol_70vfsxm0VqDbaWkr8tcEbLTLy0NXH_GcpGK4lAXizgxYOIlFWGyau-4OIfPZRpjCBDbz_qu3VlN201UUJGiuM9ajVd-U',
+    images: [
+      'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1567496898669-ee935f5f647a?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Bright bedroom with large window',
   },
   {
     id: 'prop-5',
+    slug: 'central-studio',
     title: 'Central Studio',
     location: '555 Main St, Chicago',
     price: '$550,000',
@@ -126,11 +171,17 @@ export const newProperties: Property[] = [
     beds: 1,
     baths: 1,
     area: '50m²',
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuA1w-Hb1289NqZKon3VK8bpmMiCDYYiAMT5egzTINo9m9wSZRHv-k-1IGTVoL1NT8YeZXJHa87JPNDIPrtrbP7jChHq0ypXF90uByhC6VA9O788_B4FY8JVg4chbWN9bcrn9-9FvVvfZX8Aj60Iqg_C8CsCA9DEnJqi2rJvzmK5UP5z-9XRTRjBneAPCa8iGgGWBD9yYKsziN6vn0ePBDGo3inieQtmbr46W31p6UfQ649XRxTm7ygOY2J-jxW1r0qWs8i97KGpkTE',
+    images: [
+      'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1567496898669-ee935f5f647a?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Cozy apartment interior',
   },
   {
     id: 'prop-6',
+    slug: 'garden-villa',
     title: 'Garden Villa',
     location: '999 Oak Ln, Austin',
     price: '$2,800',
@@ -141,11 +192,17 @@ export const newProperties: Property[] = [
     beds: 2,
     baths: 2,
     area: '110m²',
-    image: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCfGXdY0g51ojSg0GMeTW9ndLY3mpKK3oMtWxo2nwd_dwi1pgn1Boi_ovaDGIFhUA7nwu3WdBch8ZuHxoHu3QfgM5ceAsp8pglRVyCROWNcy9zeDNP2wqLoevyKGcaEyFYHYpIx2KK46nLWthnHiHugmkKw48kJsL8IjMO1bL3T1Zwt8bvQDTTUHTgB3GqZ2RU2asRzF1jVg0rLw3LWXXTq0YF1CsbhlWpYOuCEpH5bB8zkBlbKXR4At_M46AL8rJqn5c6BrPD5PP8',
+    images: [
+      'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Modern minimalist home exterior',
   },
   {
     id: 'prop-7',
+    slug: 'palm-sanctuary-villa',
     title: 'Palm Sanctuary Villa',
     location: '450 Palm Ave, Los Angeles',
     price: '$2,450,000',
@@ -155,11 +212,17 @@ export const newProperties: Property[] = [
     beds: 4,
     baths: 4,
     area: '320m²',
-    image: 'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Luxury Palm Villa with Pool',
   },
   {
     id: 'prop-8',
+    slug: 'skyline-executive-loft',
     title: 'Skyline Executive Loft',
     location: '101 Bay St, San Francisco',
     price: '$4,800',
@@ -170,11 +233,17 @@ export const newProperties: Property[] = [
     beds: 2,
     baths: 2,
     area: '115m²',
-    image: 'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1567496898669-ee935f5f647a?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Modern Highrise Apartment Interior',
   },
   {
     id: 'prop-9',
+    slug: 'cedar-ridge-house',
     title: 'Cedar Ridge House',
     location: '88 Woodland Way, Aspen',
     price: '$1,680,000',
@@ -184,11 +253,17 @@ export const newProperties: Property[] = [
     beds: 4,
     baths: 3.5,
     area: '240m²',
-    image: 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Contemporary Wooden House in Forest',
   },
   {
     id: 'prop-10',
+    slug: 'bayside-luxury-residence',
     title: 'Bayside Luxury Residence',
     location: '204 Brickell Bay Dr, Miami',
     price: '$7,500',
@@ -199,11 +274,17 @@ export const newProperties: Property[] = [
     beds: 3,
     baths: 3.5,
     area: '210m²',
-    image: 'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1567496898669-ee935f5f647a?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Luxury Bayside Penthouse Terrace',
   },
   {
     id: 'prop-11',
+    slug: 'minimalist-glass-house',
     title: 'Minimalist Glass House',
     location: '512 Desert Willow Ln, Scottsdale',
     price: '$1,290,000',
@@ -213,11 +294,17 @@ export const newProperties: Property[] = [
     beds: 3,
     baths: 3,
     area: '195m²',
-    image: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Minimalist Modern Glass Architecture',
   },
   {
     id: 'prop-12',
+    slug: 'harbor-view-apartment',
     title: 'Harbor View Apartment',
     location: '77 Waterfront Blvd, Boston',
     price: '$3,900',
@@ -228,11 +315,17 @@ export const newProperties: Property[] = [
     beds: 2,
     baths: 1.5,
     area: '95m²',
-    image: 'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1567496898669-ee935f5f647a?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Cozy Modern Apartment with City Views',
   },
   {
     id: 'prop-13',
+    slug: 'tuscan-style-estate',
     title: 'Tuscan Style Estate',
     location: '33 Vineyard Ridge, Napa',
     price: '$3,400,000',
@@ -242,11 +335,17 @@ export const newProperties: Property[] = [
     beds: 5,
     baths: 5,
     area: '450m²',
-    image: 'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Tuscan Style Luxury Estate',
   },
   {
     id: 'prop-14',
+    slug: 'metropolitan-crown-penthouse',
     title: 'Metropolitan Crown Penthouse',
     location: '900 5th Ave, New York',
     price: '$12,500',
@@ -257,11 +356,17 @@ export const newProperties: Property[] = [
     beds: 4,
     baths: 4,
     area: '310m²',
-    image: 'https://images.unsplash.com/photo-1567496898669-ee935f5f647a?auto=format&fit=crop&w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1567496898669-ee935f5f647a?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'New York Luxury Penthouse Living Room',
   },
   {
     id: 'prop-15',
+    slug: 'ocean-breeze-villa',
     title: 'Ocean Breeze Villa',
     location: '12 Coastal Hwy, San Diego',
     price: '$2,980,000',
@@ -271,11 +376,17 @@ export const newProperties: Property[] = [
     beds: 4,
     baths: 4,
     area: '280m²',
-    image: 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Modern Coastal Villa Frontage',
   },
   {
     id: 'prop-16',
+    slug: 'eco-horizon-smart-home',
     title: 'Eco Horizon Smart Home',
     location: '64 Innovation Way, San Jose',
     price: '$1,450,000',
@@ -285,7 +396,12 @@ export const newProperties: Property[] = [
     beds: 3,
     baths: 2.5,
     area: '175m²',
-    image: 'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80',
+    images: [
+      'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Sleek Smart Home Design',
   },
 ];

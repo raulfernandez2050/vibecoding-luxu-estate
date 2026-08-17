@@ -1,4 +1,4 @@
-import { Navbar } from '@/app/components/layout';
+import { Navbar, Footer } from '@/app/components/layout';
 import { HeroSection } from '@/app/components/home';
 import { CollectionCard, PropertiesSection } from '@/app/components/properties';
 import {
@@ -94,9 +94,10 @@ export default async function Home({
                     beds: collection.beds,
                     baths: collection.baths,
                     area: collection.area,
-                    image: collection.image,
+                    images: collection.images,
                     alt: collection.alt,
                     is_featured: collection.is_featured,
+                    slug: collection.slug,
                   }}
                 />
               ))}
@@ -115,6 +116,7 @@ export default async function Home({
           initialSearch={searchQuery}
         />
       </main>
+      <Footer />
     </div>
   );
 }

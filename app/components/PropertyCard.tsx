@@ -25,7 +25,7 @@ export default function PropertyCard({ property }: PropertyCardProps) {
         <div className="relative aspect-[4/3] overflow-hidden">
           <Image
             alt={property.alt}
-            src={property.image}
+            src={property.images[0]}
             fill
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
             className="object-cover transition-transform duration-500 group-hover:scale-110"

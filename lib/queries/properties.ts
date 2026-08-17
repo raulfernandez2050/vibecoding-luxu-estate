@@ -12,14 +12,13 @@ export interface Property {
   beds: number;
   baths: number;
   area: string;
-  image: string;
+  images: string[];
   alt: string;
   is_featured: boolean;
   badge: string | null;
   created_at: string;
   // Detail-page fields
   slug: string | null;
-  images: string[] | null;
   description: string | null;
   amenities: string[] | null;
   garage: number | null;
@@ -130,6 +129,8 @@ export async function togglePropertyFeatured(
   return true;
 }
 
+import { newProperties } from '@/app/data/mockProperties';
+
 export async function getPropertyBySlug(slug: string): Promise<Property | null> {
   const { data, error } = await supabase
     .from('properties')
@@ -137,10 +138,57 @@ export async function getPropertyBySlug(slug: string): Promise<Property | null> 
     .eq('slug', slug)
     .single();
 
-  if (error) {
+  if (error || !data) {
+    // Fallback to mock data if database doesn't have slug or returns error
+    const mock = newProperties.find(
+      (p) =>
+        p.slug === slug ||
+        p.id === slug ||
+        p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-') === slug
+    );
+    if (mock) {
+      return {
+        id: mock.id,
+        title: mock.title,
+        location: mock.location,
+        price: mock.price,
+        period: mock.period ?? null,
+        type: mock.type,
+        category: mock.category,
+        property_type: mock.propertyType,
+        beds: mock.beds,
+        baths: mock.baths,
+        area: mock.area,
+        images: mock.images,
+        alt: mock.alt,
+        is_featured: mock.is_featured ?? false,
+        badge: null,
+        created_at: new Date().toISOString(),
+        slug: mock.slug ?? slug,
+        description: null,
+        amenities: null,
+        garage: null,
+        latitude: null,
+        longitude: null,
+        agent_name: null,
+        agent_title: null,
+        agent_avatar: null,
+      };
+    }
     console.error('Error fetching property by slug:', error);
     return null;
   }
 
   return data as Property;
+}
+
+export async function getAllPropertySlugs(): Promise<string[]> {
+  const { data, error } = await supabase
+    .from('properties')
+    .select('slug');
+
+  const dbSlugs = (data ?? []).map((p) => p.slug).filter((s): s is string => !!s);
+  const mockSlugs = newProperties.map((p) => p.slug || p.title.toLowerCase().replace(/[^a-z0-9]+/g, '-'));
+
+  return Array.from(new Set([...dbSlugs, ...mockSlugs]));
 }

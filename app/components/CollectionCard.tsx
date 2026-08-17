@@ -13,7 +13,7 @@ interface CollectionCardData {
   beds: number;
   baths: number;
   area: string;
-  image: string;
+  images: string[];
   alt: string;
   is_featured?: boolean;
   slug?: string | null;
@@ -34,7 +34,7 @@ export default function CollectionCard({ collection }: CollectionCardProps) {
         <div className="aspect-[4/3] w-full overflow-hidden relative">
           <Image
             alt={collection.alt}
-            src={collection.image}
+            src={collection.images[0]}
             fill
             sizes="(max-width: 1024px) 100vw, 50vw"
             priority

@@ -1,1 +1,1 @@
-export { default } from './PropertyMap';
+export { default } from './PropertyMapWrapper';
