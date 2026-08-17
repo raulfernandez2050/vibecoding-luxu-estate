@@ -13,6 +13,12 @@ interface HomeSearchParams {
   tab?: string;
   type?: string;
   q?: string;
+  loc?: string;
+  minPrice?: string;
+  maxPrice?: string;
+  beds?: string;
+  baths?: string;
+  amenities?: string;
 }
 
 export default async function Home({
@@ -28,6 +34,12 @@ export default async function Home({
     : 'All') as 'All' | 'Buy' | 'Rent';
   const propertyType = params.type ?? 'All';
   const searchQuery = params.q ?? '';
+  const location = params.loc ?? '';
+  const minPrice = params.minPrice ? parseInt(params.minPrice, 10) : undefined;
+  const maxPrice = params.maxPrice ? parseInt(params.maxPrice, 10) : undefined;
+  const minBeds = params.beds ? parseInt(params.beds, 10) : undefined;
+  const minBaths = params.baths ? parseInt(params.baths, 10) : undefined;
+  const amenities = params.amenities ? params.amenities.split(',') : undefined;
 
   const [{ properties, total, totalPages }, featuredCollections] =
     await Promise.all([
@@ -37,9 +49,16 @@ export default async function Home({
         marketTab,
         propertyType,
         searchQuery,
+        location,
+        minPrice,
+        maxPrice,
+        minBeds,
+        minBaths,
+        amenities,
       }),
       getFeaturedCollections(),
     ]);
+
 
   return (
     <div className="min-h-screen bg-background-light dark:bg-background-dark text-nordic-dark dark:text-white selection:bg-mosque selection:text-white">

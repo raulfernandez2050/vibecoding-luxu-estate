@@ -55,9 +55,8 @@ export default function PropertyCard({ property }: PropertyCardProps) {
 
   return (
     <article
-      className={`bg-white dark:bg-white/5 rounded-xl overflow-hidden shadow-card hover:shadow-soft transition-all duration-300 group cursor-pointer h-full flex flex-col ${
-        property.visibility || ''
-      }`}
+      className={`bg-white dark:bg-white/5 rounded-xl overflow-hidden shadow-card hover:shadow-soft transition-all duration-300 group cursor-pointer h-full flex flex-col ${property.visibility || ''
+        }`}
     >
       <Link href={href} className="flex flex-col flex-grow">
         <div className="relative aspect-[4/3] overflow-hidden">
@@ -75,11 +74,10 @@ export default function PropertyCard({ property }: PropertyCardProps) {
               onClick={handleToggleFeatured}
               disabled={isUpdatingFeatured}
               title={isFeatured ? 'Remove from Featured' : 'Mark as Featured'}
-              className={`p-2 rounded-full backdrop-blur-md transition-all cursor-pointer ${
-                isFeatured
+              className={`p-2 rounded-full backdrop-blur-md transition-all cursor-pointer ${isFeatured
                   ? 'bg-amber-500 text-white shadow-md shadow-amber-500/30'
                   : 'bg-white/90 dark:bg-black/50 text-nordic-dark dark:text-white hover:bg-amber-500 hover:text-white'
-              } ${isUpdatingFeatured ? 'opacity-50 cursor-wait' : ''}`}
+                } ${isUpdatingFeatured ? 'opacity-50 cursor-wait' : ''}`}
               aria-label="Toggle featured"
             >
               <span className="material-icons text-lg block">
@@ -95,11 +93,10 @@ export default function PropertyCard({ property }: PropertyCardProps) {
                 e.stopPropagation();
                 setIsFavorite(!isFavorite);
               }}
-              className={`p-2 rounded-full backdrop-blur-md transition-colors cursor-pointer ${
-                isFavorite
+              className={`p-2 rounded-full backdrop-blur-md transition-colors cursor-pointer ${isFavorite
                   ? 'bg-mosque text-white'
                   : 'bg-white/90 dark:bg-black/50 text-nordic-dark dark:text-white hover:bg-mosque hover:text-white'
-              }`}
+                }`}
               aria-label="Save to favorites"
             >
               <span className="material-icons text-lg block">

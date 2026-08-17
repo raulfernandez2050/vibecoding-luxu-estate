@@ -3,6 +3,8 @@
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { useCallback, useTransition, useState, useEffect } from 'react';
 
+import FilterModal from '@/app/components/properties/FilterModal';
+
 const CATEGORIES = ['All', 'House', 'Apartment', 'Villa', 'Penthouse'];
 
 export default function HeroSection() {
@@ -15,6 +17,7 @@ export default function HeroSection() {
   const currentSearch = searchParams.get('q') ?? '';
 
   const [searchInput, setSearchInput] = useState(currentSearch);
+  const [isFilterModalOpen, setIsFilterModalOpen] = useState(false);
 
   // Sync input when URL changes (e.g., back navigation)
   useEffect(() => {
@@ -51,6 +54,15 @@ export default function HeroSection() {
   const handleCategoryClick = (cat: string) => {
     updateParams({ type: cat });
   };
+
+  const hasActiveFilters = Boolean(
+    searchParams.get('loc') ||
+    searchParams.get('minPrice') ||
+    searchParams.get('maxPrice') ||
+    searchParams.get('beds') ||
+    searchParams.get('baths') ||
+    searchParams.get('amenities')
+  );
 
   return (
     <section className="py-12 md:py-16">
@@ -107,12 +119,27 @@ export default function HeroSection() {
           <div className="w-px h-6 bg-nordic-dark/10 mx-2"></div>
           <button
             type="button"
-            className="whitespace-nowrap flex items-center gap-1 px-4 py-2 rounded-full text-nordic-dark dark:text-white font-medium text-sm hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
+            onClick={() => setIsFilterModalOpen(true)}
+            className={`whitespace-nowrap flex items-center gap-1.5 px-4 py-2 rounded-full font-medium text-sm transition-all cursor-pointer ${
+              hasActiveFilters
+                ? 'bg-mosque text-white shadow-md shadow-mosque/20'
+                : 'text-nordic-dark dark:text-white hover:bg-black/5 dark:hover:bg-white/5 border border-transparent'
+            }`}
           >
             <span className="material-icons text-base">tune</span> Filters
+            {hasActiveFilters && (
+              <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
+            )}
           </button>
         </div>
       </div>
+
+      {/* Advanced Filter Modal */}
+      <FilterModal
+        isOpen={isFilterModalOpen}
+        onClose={() => setIsFilterModalOpen(false)}
+      />
     </section>
   );
 }
+

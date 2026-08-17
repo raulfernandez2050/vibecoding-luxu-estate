@@ -35,6 +35,12 @@ export interface GetPropertiesParams {
   marketTab?: 'All' | 'Buy' | 'Rent';
   propertyType?: string;
   searchQuery?: string;
+  location?: string;
+  minPrice?: number;
+  maxPrice?: number;
+  minBeds?: number;
+  minBaths?: number;
+  amenities?: string[];
 }
 
 export interface GetPropertiesResult {
@@ -45,12 +51,24 @@ export interface GetPropertiesResult {
   totalPages: number;
 }
 
+function parsePriceToNumber(priceStr: string): number {
+  if (!priceStr) return 0;
+  const numeric = priceStr.replace(/[^0-9.]/g, '');
+  return parseFloat(numeric) || 0;
+}
+
 export async function getProperties({
   page = 1,
   pageSize = 8,
   marketTab = 'All',
   propertyType = 'All',
   searchQuery = '',
+  location = '',
+  minPrice,
+  maxPrice,
+  minBeds,
+  minBaths,
+  amenities,
 }: GetPropertiesParams): Promise<GetPropertiesResult> {
   const from = (page - 1) * pageSize;
   const to = from + pageSize - 1;
@@ -68,8 +86,8 @@ export async function getProperties({
     query = query.eq('category', 'rent');
   }
 
-  if (propertyType && propertyType !== 'All') {
-    query = query.eq('property_type', propertyType);
+  if (propertyType && propertyType !== 'All' && propertyType !== 'Any Type') {
+    query = query.ilike('property_type', propertyType);
   }
 
   if (searchQuery.trim()) {
@@ -78,11 +96,106 @@ export async function getProperties({
     );
   }
 
+  if (location.trim()) {
+    query = query.ilike('location', `%${location.trim()}%`);
+  }
+
+  if (minBeds) {
+    query = query.gte('beds', minBeds);
+  }
+
+  if (minBaths) {
+    query = query.gte('baths', minBaths);
+  }
+
   const { data, error, count } = await query;
 
-  if (error) {
-    console.error('Error fetching properties:', error);
-    return { properties: [], total: 0, page, pageSize, totalPages: 0 };
+  // Fallback to local mockProperties if Supabase has 0 rows or errors
+  if (error || !data || data.length === 0) {
+    let filtered = newProperties.filter((p) => !(p.is_featured ?? false));
+
+    if (marketTab === 'Buy') {
+      filtered = filtered.filter((p) => p.category === 'buy');
+    } else if (marketTab === 'Rent') {
+      filtered = filtered.filter((p) => p.category === 'rent');
+    }
+
+    if (propertyType && propertyType !== 'All' && propertyType !== 'Any Type') {
+      filtered = filtered.filter(
+        (p) => p.propertyType.toLowerCase() === propertyType.toLowerCase()
+      );
+    }
+
+    if (searchQuery.trim()) {
+      const q = searchQuery.toLowerCase().trim();
+      filtered = filtered.filter(
+        (p) =>
+          p.title.toLowerCase().includes(q) ||
+          p.location.toLowerCase().includes(q) ||
+          p.price.toLowerCase().includes(q)
+      );
+    }
+
+    if (location.trim()) {
+      const loc = location.toLowerCase().trim();
+      filtered = filtered.filter((p) => p.location.toLowerCase().includes(loc));
+    }
+
+    if (minBeds && minBeds > 0) {
+      filtered = filtered.filter((p) => p.beds >= minBeds);
+    }
+
+    if (minBaths && minBaths > 0) {
+      filtered = filtered.filter((p) => p.baths >= minBaths);
+    }
+
+    if (minPrice && minPrice > 0) {
+      filtered = filtered.filter((p) => parsePriceToNumber(p.price) >= minPrice);
+    }
+
+    if (maxPrice && maxPrice > 0) {
+      filtered = filtered.filter((p) => parsePriceToNumber(p.price) <= maxPrice);
+    }
+
+    const total = filtered.length;
+    const totalPages = Math.ceil(total / pageSize) || 1;
+    const paginated = filtered.slice(from, from + pageSize);
+
+    const properties: Property[] = paginated.map((mock) => ({
+      id: mock.id,
+      title: mock.title,
+      location: mock.location,
+      price: mock.price,
+      period: mock.period ?? null,
+      type: mock.type,
+      category: mock.category,
+      property_type: mock.propertyType,
+      beds: mock.beds,
+      baths: mock.baths,
+      area: mock.area,
+      images: mock.images,
+      alt: mock.alt,
+      is_featured: mock.is_featured ?? false,
+      badge: null,
+      created_at: new Date().toISOString(),
+      slug: mock.slug ?? mock.id,
+      description: null,
+      amenities: null,
+      garage: null,
+      latitude: null,
+      longitude: null,
+      agent_name: null,
+      agent_title: null,
+      agent_avatar: null,
+    }));
+
+    return {
+      properties,
+      total,
+      page,
+      pageSize,
+      totalPages,
+    };
   }
 
   const total = count ?? 0;
@@ -96,6 +209,7 @@ export async function getProperties({
     totalPages,
   };
 }
+
 
 export async function getFeaturedCollections(): Promise<Property[]> {
   const { data, error } = await supabase
