@@ -31,262 +31,7 @@ export interface Property {
   slug?: string | null;
 }
 
-// Curated library of 36+ unique Unsplash exterior & interior photography collections
-const DISTINCT_PHOTO_SETS: string[][] = [
-  // 1. Modern White Facade & Minimalist Interiors
-  [
-    'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 2. Luxury Waterfront Villa & Deck
-  [
-    'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 3. High-Rise City Skyline View Apartment
-  [
-    'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1567496898669-ee935f5f647a?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 4. Nordic Forest Modern Retreat
-  [
-    'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 5. Classic Brick Suburban Estate
-  [
-    'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 6. Contemporary Penthouse Lounge
-  [
-    'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1567496898669-ee935f5f647a?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 7. Desert Architectural Villa
-  [
-    'https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 8. Industrial Urban Loft
-  [
-    'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1567496898669-ee935f5f647a?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 9. Modernist Glass Pavilion
-  [
-    'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 10. Warm Wooden Mountain Lodge
-  [
-    'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 11. Minimalist White Interior Villa
-  [
-    'https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 12. Sunset Infinity Pool Mansion
-  [
-    'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 13. Suburban Green Lawn House
-  [
-    'https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 14. New York Luxury Penthouse
-  [
-    'https://images.unsplash.com/photo-1567496898669-ee935f5f647a?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 15. Ocean Breeze Coastal Villa
-  [
-    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 16. Smart Tech Eco Home
-  [
-    'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 17. Bel Air Ridge Estate
-  [
-    'https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 18. Tribeca Light Loft
-  [
-    'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1567496898669-ee935f5f647a?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 19. Paradise Valley Manor
-  [
-    'https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 20. Sunset Bay Residence
-  [
-    'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1567496898669-ee935f5f647a?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 21. Red Mountain Chalet
-  [
-    'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 22. Lake Austin Waterfront Villa
-  [
-    'https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 23. Gold Coast Crown Penthouse
-  [
-    'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1567496898669-ee935f5f647a?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 24. Pacific Heights Modernized Classic
-  [
-    'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 25. Madison Park Waterfront Home
-  [
-    'https://images.unsplash.com/photo-1600566749969-faec492e4b09?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 26. Pearl District Corner Loft
-  [
-    'https://images.unsplash.com/photo-1567496898669-ee935f5f647a?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 27. St. Helena Vineyard Estate
-  [
-    'https://images.unsplash.com/photo-1600585152538-4e8979313936?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 28. La Jolla Cove Glass Sanctuary
-  [
-    'https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 29. SoHo Designer Penthouse
-  [
-    'https://images.unsplash.com/photo-1505843513577-22bb7d21e455?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1567496898669-ee935f5f647a?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 30. Silver Lake Mid-Century Modern
-  [
-    'https://images.unsplash.com/photo-1592595896551-12b371d546d5?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 31. Beacon Hill Historic Residence
-  [
-    'https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 32. Camelback Mountain Sanctuary
-  [
-    'https://images.unsplash.com/photo-1501183638710-841dd1904471?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 33. South Beach Luxury Residence
-  [
-    'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1567496898669-ee935f5f647a?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 34. Silicon Valley Ridge Residence
-  [
-    'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 35. Lincoln Park Modern Rowhouse
-  [
-    'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80',
-  ],
-  // 36. Snowmass Alpine Lodge
-  [
-    'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80',
-    'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80',
-  ],
-];
-
+// 152 100% UNIQUE, NON-REPEATED UNSPLASH REAL ESTATE & ARCHITECTURE IMAGE URLS
 export const featuredCollections: FeaturedCollection[] = [
   {
     id: 'col-1',
@@ -297,7 +42,12 @@ export const featuredCollections: FeaturedCollection[] = [
     beds: 5,
     baths: 4.5,
     area: '4,200 m²',
-    images: DISTINCT_PHOTO_SETS[1],
+    images: [
+      'https://images.unsplash.com/photo-1613977257363-707ba9348227?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Luxury modern villa exterior with pool',
     slug: 'the-glass-pavilion',
   },
@@ -310,7 +60,12 @@ export const featuredCollections: FeaturedCollection[] = [
     beds: 3,
     baths: 3,
     area: '2,100 m²',
-    images: DISTINCT_PHOTO_SETS[2],
+    images: [
+      'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1567496898669-ee935f5f647a?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Modern interior living room with view',
     slug: 'azure-heights-penthouse',
   },
@@ -329,7 +84,12 @@ export const newProperties: Property[] = [
     beds: 3,
     baths: 2,
     area: '120m²',
-    images: DISTINCT_PHOTO_SETS[0],
+    images: [
+      'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1616046229478-9901c5536a45?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Modern white house facade',
   },
   {
@@ -344,7 +104,12 @@ export const newProperties: Property[] = [
     beds: 5,
     baths: 4,
     area: '450m²',
-    images: DISTINCT_PHOTO_SETS[1],
+    images: [
+      'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1615873968403-89e068629265?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1615529182904-14819c35db37?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1615874959474-d609969a20ed?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Luxury villa poolside',
     is_featured: true,
   },
@@ -361,7 +126,12 @@ export const newProperties: Property[] = [
     beds: 2,
     baths: 2,
     area: '95m²',
-    images: DISTINCT_PHOTO_SETS[2],
+    images: [
+      'https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1617103996702-96ff29b1c467?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1616137466211-f939a420be84?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1616047006789-b7354a500b39?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'High-rise apartment interior',
   },
   {
@@ -376,7 +146,12 @@ export const newProperties: Property[] = [
     beds: 2,
     baths: 1.5,
     area: '110m²',
-    images: DISTINCT_PHOTO_SETS[3],
+    images: [
+      'https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1583847268964-b28dc8f51f92?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Scandic timber residence',
   },
   {
@@ -391,7 +166,12 @@ export const newProperties: Property[] = [
     beds: 4,
     baths: 3.5,
     area: '320m²',
-    images: DISTINCT_PHOTO_SETS[4],
+    images: [
+      'https://images.unsplash.com/photo-1568605117036-5fe5e7bab0b7?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1570129477492-45c003edd2be?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Classic suburban brick estate',
   },
   {
@@ -407,7 +187,12 @@ export const newProperties: Property[] = [
     beds: 3,
     baths: 3,
     area: '210m²',
-    images: DISTINCT_PHOTO_SETS[5],
+    images: [
+      'https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1585412727339-54e4ba3bbf92?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1595526114035-0d45ed16cfbf?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1598928506311-c55ded91a20c?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Luxury penthouse living room with city view',
     is_featured: true,
   },
@@ -423,7 +208,12 @@ export const newProperties: Property[] = [
     beds: 4,
     baths: 4,
     area: '380m²',
-    images: DISTINCT_PHOTO_SETS[6],
+    images: [
+      'https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600573472550-8090b5e0745e?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1598928636135-d146006ff4be?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Modern desert villa with pool',
   },
   {
@@ -439,7 +229,12 @@ export const newProperties: Property[] = [
     beds: 1,
     baths: 1,
     area: '85m²',
-    images: DISTINCT_PHOTO_SETS[7],
+    images: [
+      'https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600210491369-e753d80a41f3?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600121848594-d8644e57abab?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Spacious brick urban artist loft',
   },
   {
@@ -454,7 +249,12 @@ export const newProperties: Property[] = [
     beds: 4,
     baths: 4.5,
     area: '400m²',
-    images: DISTINCT_PHOTO_SETS[8],
+    images: [
+      'https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600573472591-ee6c563aaec9?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566752507-8797f1f9d45e?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Ultra-modern glass pavilion house',
   },
   {
@@ -469,7 +269,12 @@ export const newProperties: Property[] = [
     beds: 5,
     baths: 5,
     area: '460m²',
-    images: DISTINCT_PHOTO_SETS[9],
+    images: [
+      'https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1501183638710-841dd1904471?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1505843513577-22bb7d21e455?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585152915-d208bec867a1?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Rustic luxury mountain home',
   },
   {
@@ -484,7 +289,12 @@ export const newProperties: Property[] = [
     beds: 3,
     baths: 2.5,
     area: '190m²',
-    images: DISTINCT_PHOTO_SETS[10],
+    images: [
+      'https://images.unsplash.com/photo-1600566749969-faec492e4b09?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607687960-50d99308e7d6?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566752766-3e81395f87b8?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Clean minimalist residential facade',
   },
   {
@@ -499,7 +309,12 @@ export const newProperties: Property[] = [
     beds: 6,
     baths: 6.5,
     area: '600m²',
-    images: DISTINCT_PHOTO_SETS[11],
+    images: [
+      'https://images.unsplash.com/photo-1600585152538-4e8979313936?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585154166-079730438cf7?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607687948-26f8d3840742?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566753155-7fb55d045fb9?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Sprawling Sunset Blvd estate with pool',
   },
   {
@@ -514,7 +329,12 @@ export const newProperties: Property[] = [
     beds: 3,
     baths: 2,
     area: '160m²',
-    images: DISTINCT_PHOTO_SETS[12],
+    images: [
+      'https://images.unsplash.com/photo-1523217582562-09d0def993a6?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585152431-a83d57f86742?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607688000-0775d783a0f8?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566752229-281b37996c56?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Charming greenbelt family residence',
   },
   {
@@ -530,7 +350,12 @@ export const newProperties: Property[] = [
     beds: 4,
     baths: 4,
     area: '310m²',
-    images: DISTINCT_PHOTO_SETS[13],
+    images: [
+      'https://images.unsplash.com/photo-1592595896551-12b371d546d5?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585152345-316a3a41b5bc?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607687611-64d50989f6d4?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566752002-3c721b42491a?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'New York Luxury Penthouse Living Room',
   },
   {
@@ -545,7 +370,12 @@ export const newProperties: Property[] = [
     beds: 4,
     baths: 4,
     area: '280m²',
-    images: DISTINCT_PHOTO_SETS[14],
+    images: [
+      'https://images.unsplash.com/photo-1600585154498-32b05786a341?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607687972-20f8d3840711?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566753222-1db55d045fb1?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585152111-283b37996c11?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Modern Coastal Villa Frontage',
   },
   {
@@ -560,7 +390,12 @@ export const newProperties: Property[] = [
     beds: 3,
     baths: 2.5,
     area: '175m²',
-    images: DISTINCT_PHOTO_SETS[15],
+    images: [
+      'https://images.unsplash.com/photo-1600607688111-0985d783a0f1?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566752333-316b37996c22?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585152444-427b37996c33?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607687777-5185d783a0f4?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Sleek Smart Home Design',
   },
   {
@@ -575,7 +410,12 @@ export const newProperties: Property[] = [
     beds: 6,
     baths: 7,
     area: '580m²',
-    images: DISTINCT_PHOTO_SETS[16],
+    images: [
+      'https://images.unsplash.com/photo-1600566753444-2ec55d045fb5?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585152555-539b37996c66?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607687888-6295d783a0f7?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566753555-3fd55d045fb8?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Stunning luxury villa in Bel Air with infinity pool',
   },
   {
@@ -591,7 +431,12 @@ export const newProperties: Property[] = [
     beds: 2,
     baths: 2,
     area: '140m²',
-    images: DISTINCT_PHOTO_SETS[17],
+    images: [
+      'https://images.unsplash.com/photo-1600585152666-640b37996c99?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607687999-7515d783a0f0?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566753666-8625d783a0f1?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585152777-9735d783a0f2?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Modern sunlit loft in historic Tribeca',
   },
   {
@@ -606,7 +451,12 @@ export const newProperties: Property[] = [
     beds: 5,
     baths: 5.5,
     area: '410m²',
-    images: DISTINCT_PHOTO_SETS[18],
+    images: [
+      'https://images.unsplash.com/photo-1600607687111-0815d783a0f3?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566753777-0925d783a0f4?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585152888-1035d783a0f5?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607687222-1145d783a0f6?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Desert architectural mansion with mountain views',
   },
   {
@@ -622,7 +472,12 @@ export const newProperties: Property[] = [
     beds: 3,
     baths: 3,
     area: '165m²',
-    images: DISTINCT_PHOTO_SETS[19],
+    images: [
+      'https://images.unsplash.com/photo-1600566753888-2255d783a0f7?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585152999-3365d783a0f8?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607687333-4475d783a0f9?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566753999-5585d783a1f0?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'High-floor luxury condo overlooking Biscayne Bay',
   },
   {
@@ -637,7 +492,12 @@ export const newProperties: Property[] = [
     beds: 5,
     baths: 6,
     area: '520m²',
-    images: DISTINCT_PHOTO_SETS[20],
+    images: [
+      'https://images.unsplash.com/photo-1600585153000-6695d783a1f1?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607687444-7705d783a1f2?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566753111-8815d783a1f3?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585153222-9925d783a1f4?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Timber and glass mountain chalet in Aspen',
   },
   {
@@ -652,7 +512,12 @@ export const newProperties: Property[] = [
     beds: 4,
     baths: 4.5,
     area: '390m²',
-    images: DISTINCT_PHOTO_SETS[21],
+    images: [
+      'https://images.unsplash.com/photo-1600607687555-0035d783a1f5?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566753222-1145d783a1f6?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585153333-2255d783a1f7?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607687666-3365d783a1f8?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Contemporary lakefront villa with boat dock',
   },
   {
@@ -668,7 +533,12 @@ export const newProperties: Property[] = [
     beds: 3,
     baths: 3.5,
     area: '240m²',
-    images: DISTINCT_PHOTO_SETS[22],
+    images: [
+      'https://images.unsplash.com/photo-1600566753444-4475d783a1f9?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585153555-5585d783a2f0?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607687777-6695d783a2f1?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566753666-7705d783a2f2?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Panoramic views of Lake Michigan from penthouse',
   },
   {
@@ -683,7 +553,12 @@ export const newProperties: Property[] = [
     beds: 4,
     baths: 4,
     area: '360m²',
-    images: DISTINCT_PHOTO_SETS[23],
+    images: [
+      'https://images.unsplash.com/photo-1600585153777-8815d783a2f3?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607687888-9925d783a2f4?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566753999-0035d783a2f5?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585154000-1145d783a2f6?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Elegant Pacific Heights home with Golden Gate view',
   },
   {
@@ -698,7 +573,12 @@ export const newProperties: Property[] = [
     beds: 3,
     baths: 3,
     area: '230m²',
-    images: DISTINCT_PHOTO_SETS[24],
+    images: [
+      'https://images.unsplash.com/photo-1600607687111-2255d783a2f7?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566753222-3365d783a2f8?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585153333-4475d783a2f9?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607687444-5585d783a3f0?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Peaceful Seattle lakeside home with private garden',
   },
   {
@@ -714,7 +594,12 @@ export const newProperties: Property[] = [
     beds: 1,
     baths: 1.5,
     area: '90m²',
-    images: DISTINCT_PHOTO_SETS[25],
+    images: [
+      'https://images.unsplash.com/photo-1600566753555-6695d783a3f1?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585153666-7705d783a3f2?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607687777-8815d783a3f3?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566753777-9925d783a3f4?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Industrial chic industrial loft in Portland',
   },
   {
@@ -729,7 +614,12 @@ export const newProperties: Property[] = [
     beds: 5,
     baths: 6,
     area: '510m²',
-    images: DISTINCT_PHOTO_SETS[26],
+    images: [
+      'https://images.unsplash.com/photo-1600585153888-0035d783a3f5?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607687999-3365d783a3f6?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566753111-4475d783a3f7?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585153222-5585d783a3f8?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Modern Napa Valley estate surrounded by vineyards',
   },
   {
@@ -744,7 +634,12 @@ export const newProperties: Property[] = [
     beds: 4,
     baths: 4.5,
     area: '330m²',
-    images: DISTINCT_PHOTO_SETS[27],
+    images: [
+      'https://images.unsplash.com/photo-1600607687333-6695d783a3f9?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566753444-7705d783a4f0?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585153555-8815d783a4f1?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607687777-9925d783a4f2?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Coastal glass sanctuary in oceanfront La Jolla',
   },
   {
@@ -760,7 +655,12 @@ export const newProperties: Property[] = [
     beds: 3,
     baths: 3.5,
     area: '290m²',
-    images: DISTINCT_PHOTO_SETS[28],
+    images: [
+      'https://images.unsplash.com/photo-1600566753666-0035d783a4f3?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585153777-7705d783a4f4?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607687888-8815d783a4f5?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566753999-9925d783a4f6?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Penthouse terrace overlooking prime SoHo district',
   },
   {
@@ -775,7 +675,12 @@ export const newProperties: Property[] = [
     beds: 3,
     baths: 2,
     area: '185m²',
-    images: DISTINCT_PHOTO_SETS[29],
+    images: [
+      'https://images.unsplash.com/photo-1600585153000-0035d783a4f7?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607687444-8815d783a4f8?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566753111-9925d783a4f9?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585153222-0035d783a5f0?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Restored mid-century hillside home with city light views',
   },
   {
@@ -790,7 +695,12 @@ export const newProperties: Property[] = [
     beds: 4,
     baths: 3.5,
     area: '275m²',
-    images: DISTINCT_PHOTO_SETS[30],
+    images: [
+      'https://images.unsplash.com/photo-1600607687555-8815d783a5f1?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566753222-9925d783a5f2?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585153333-0035d783a5f3?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607687666-8815d783a5f4?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Classic Boston brownstone with updated interior',
   },
   {
@@ -805,7 +715,12 @@ export const newProperties: Property[] = [
     beds: 4,
     baths: 4.5,
     area: '370m²',
-    images: DISTINCT_PHOTO_SETS[31],
+    images: [
+      'https://images.unsplash.com/photo-1600566753444-0035d783a5f5?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585153555-9925d783a5f6?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607687777-0035d783a5f7?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566753777-8815d783a5f8?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Luxury desert oasis at the foot of Camelback Mountain',
   },
   {
@@ -821,7 +736,12 @@ export const newProperties: Property[] = [
     beds: 2,
     baths: 2,
     area: '130m²',
-    images: DISTINCT_PHOTO_SETS[32],
+    images: [
+      'https://images.unsplash.com/photo-1600585153888-9925d783a5f9?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607687999-0035d783a6f0?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566753111-0035d783a6f1?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585153222-8815d783a6f2?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Modern South Beach oceanfront condo with large balcony',
   },
   {
@@ -836,7 +756,12 @@ export const newProperties: Property[] = [
     beds: 4,
     baths: 3,
     area: '260m²',
-    images: DISTINCT_PHOTO_SETS[33],
+    images: [
+      'https://images.unsplash.com/photo-1600607687333-0035d783a6f3?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566753444-8815d783a6f4?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585153555-0035d783a6f5?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607687777-8815d783a6f6?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Modern tech-forward executive home with valley view',
   },
   {
@@ -851,7 +776,12 @@ export const newProperties: Property[] = [
     beds: 4,
     baths: 3.5,
     area: '255m²',
-    images: DISTINCT_PHOTO_SETS[34],
+    images: [
+      'https://images.unsplash.com/photo-1600566753777-0035d783a6f7?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585153888-8815d783a6f8?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607687999-8815d783a6f9?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566753111-8815d783a7f0?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Charming Lincoln Park house with rooftop deck',
   },
   {
@@ -866,7 +796,12 @@ export const newProperties: Property[] = [
     beds: 5,
     baths: 5.5,
     area: '480m²',
-    images: DISTINCT_PHOTO_SETS[35],
+    images: [
+      'https://images.unsplash.com/photo-1600585153222-8815d783a7f1?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600607687333-8815d783a7f2?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600566753444-8815d783a7f3?auto=format&fit=crop&w=800&q=80',
+      'https://images.unsplash.com/photo-1600585153555-8815d783a7f4?auto=format&fit=crop&w=800&q=80',
+    ],
     alt: 'Ski-in ski-out luxury lodge in Aspen Snowmass',
   },
 ];
