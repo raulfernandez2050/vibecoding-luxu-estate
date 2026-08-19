@@ -8,9 +8,9 @@ export interface SupportedLocale {
 }
 
 export const SUPPORTED_LOCALES: SupportedLocale[] = [
-  { code: 'es', label: 'Spanish', nativeLabel: 'Español', flag: '🇪🇸' },
-  { code: 'en', label: 'English', nativeLabel: 'English', flag: '🇬🇧' },
-  { code: 'fr', label: 'French', nativeLabel: 'Français', flag: '🇫🇷' },
+  { code: 'es', label: 'Spanish', nativeLabel: 'Español', flag: 'ES' },
+  { code: 'en', label: 'English', nativeLabel: 'English', flag: 'EN' },
+  { code: 'fr', label: 'French', nativeLabel: 'Français', flag: 'FR' },
 ];
 
 export const DEFAULT_LOCALE: Locale = 'es';
