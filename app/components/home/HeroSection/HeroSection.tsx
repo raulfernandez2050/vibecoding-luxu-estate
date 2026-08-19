@@ -76,9 +76,8 @@ export default function HeroSection() {
       <div className="max-w-3xl mx-auto text-center space-y-8">
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-light text-nordic-dark dark:text-white leading-tight">
           {t('hero.titlePrefix')}{' '}
-          <span className="relative inline-block">
-            <span className="relative z-10 font-medium">{t('hero.titleSanctuary')}</span>
-            <span className="absolute bottom-2 left-0 w-full h-3 bg-mosque/20 -rotate-1 z-0"></span>
+          <span className="relative inline-block text-nordic-dark dark:text-white font-medium after:content-[''] after:absolute after:bottom-2 after:left-0 after:w-full after:h-3 after:bg-primary/40 after:-z-10">
+            {t('hero.titleSanctuary')}
           </span>
           .
         </h1>

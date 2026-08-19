@@ -1,12 +1,14 @@
 'use client';
 
 import { useState, useMemo } from 'react';
+import { useTranslation } from '@/lib/i18n/LanguageContext';
 
 interface MortgageCalculatorProps {
   priceStr: string; // e.g. "$1,250,000" or "$850,000"
 }
 
 export default function MortgageCalculator({ priceStr }: MortgageCalculatorProps) {
+  const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
 
   // Parse the price string to a number
@@ -63,13 +65,16 @@ export default function MortgageCalculator({ priceStr }: MortgageCalculatorProps
             <span className="material-icons">calculate</span>
           </div>
           <div>
-            <h3 className="font-semibold text-nordic-dark dark:text-white">Estimated Payment</h3>
+            <h3 className="font-semibold text-nordic-dark dark:text-white">
+              {t('mortgage.estimatedPayment')}
+            </h3>
             <p className="text-sm text-nordic-muted">
-              Starting from{' '}
+              {t('mortgage.startingFrom')}{' '}
               <strong className="text-mosque dark:text-primary text-base font-bold">
-                {formatCurrency(monthlyPayment)}/mo
+                {formatCurrency(monthlyPayment)}
+                {t('properties.perMonth')}
               </strong>{' '}
-              with {downPaymentPercent}% down
+              {t('mortgage.withDown')} {downPaymentPercent}%
             </p>
           </div>
         </div>
@@ -78,7 +83,7 @@ export default function MortgageCalculator({ priceStr }: MortgageCalculatorProps
           onClick={() => setIsOpen(!isOpen)}
           className="whitespace-nowrap px-5 py-2.5 bg-white dark:bg-white/10 border border-nordic-dark/10 dark:border-white/20 rounded-lg text-sm font-semibold hover:border-mosque dark:hover:border-primary transition-colors text-nordic-dark dark:text-white cursor-pointer"
         >
-          {isOpen ? 'Hide Calculator' : 'Calculate Mortgage'}
+          {isOpen ? t('mortgage.hideCalculator') : t('mortgage.calculateMortgage')}
         </button>
       </div>
 
@@ -89,13 +94,13 @@ export default function MortgageCalculator({ priceStr }: MortgageCalculatorProps
         }`}
       >
         <h4 className="text-sm font-semibold text-nordic-dark dark:text-white uppercase tracking-wider mb-5">
-          Customize Loan Details
+          {t('mortgage.customizeLoanDetails')}
         </h4>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Down Payment slider */}
           <div className="space-y-2">
             <div className="flex justify-between text-xs font-semibold text-nordic-muted">
-              <span>Down Payment ({downPaymentPercent}%)</span>
+              <span>{t('mortgage.downPayment')} ({downPaymentPercent}%)</span>
               <span>{formatCurrency(downPaymentAmount)}</span>
             </div>
             <input
@@ -112,7 +117,7 @@ export default function MortgageCalculator({ priceStr }: MortgageCalculatorProps
           {/* Interest Rate slider */}
           <div className="space-y-2">
             <div className="flex justify-between text-xs font-semibold text-nordic-muted">
-              <span>Interest Rate</span>
+              <span>{t('mortgage.interestRate')}</span>
               <span>{interestRate.toFixed(2)}%</span>
             </div>
             <input
@@ -129,16 +134,16 @@ export default function MortgageCalculator({ priceStr }: MortgageCalculatorProps
           {/* Loan Term dropdown */}
           <div className="space-y-2">
             <label className="block text-xs font-semibold text-nordic-muted">
-              Loan Term
+              {t('mortgage.loanTerm')}
             </label>
             <select
               value={loanTermYears}
               onChange={(e) => setLoanTermYears(Number(e.target.value))}
               className="w-full text-sm bg-clear-day dark:bg-white/5 border border-nordic-dark/10 dark:border-white/10 rounded-lg p-2.5 text-nordic-dark dark:text-white focus:outline-none focus:ring-1 focus:ring-mosque"
             >
-              <option value="15">15 Years (Fixed)</option>
-              <option value="20">20 Years (Fixed)</option>
-              <option value="30">30 Years (Fixed)</option>
+              <option value="15">15 {t('mortgage.fixedYears')}</option>
+              <option value="20">20 {t('mortgage.fixedYears')}</option>
+              <option value="30">30 {t('mortgage.fixedYears')}</option>
             </select>
           </div>
         </div>
@@ -146,19 +151,27 @@ export default function MortgageCalculator({ priceStr }: MortgageCalculatorProps
         {/* Detailed stats */}
         <div className="mt-6 pt-5 border-t border-nordic-dark/5 dark:border-white/10 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
           <div className="p-3 bg-clear-day/40 dark:bg-white/5 rounded-lg">
-            <span className="block text-[10px] text-nordic-muted uppercase tracking-wider font-semibold">Home Price</span>
+            <span className="block text-[10px] text-nordic-muted uppercase tracking-wider font-semibold">
+              {t('mortgage.homePrice')}
+            </span>
             <span className="text-sm font-semibold text-nordic-dark dark:text-white">{formatCurrency(purchasePrice)}</span>
           </div>
           <div className="p-3 bg-clear-day/40 dark:bg-white/5 rounded-lg">
-            <span className="block text-[10px] text-nordic-muted uppercase tracking-wider font-semibold">Loan Amount</span>
+            <span className="block text-[10px] text-nordic-muted uppercase tracking-wider font-semibold">
+              {t('mortgage.loanAmount')}
+            </span>
             <span className="text-sm font-semibold text-nordic-dark dark:text-white">{formatCurrency(loanAmount)}</span>
           </div>
           <div className="p-3 bg-clear-day/40 dark:bg-white/5 rounded-lg">
-            <span className="block text-[10px] text-nordic-muted uppercase tracking-wider font-semibold">Down Payment</span>
+            <span className="block text-[10px] text-nordic-muted uppercase tracking-wider font-semibold">
+              {t('mortgage.downPayment')}
+            </span>
             <span className="text-sm font-semibold text-nordic-dark dark:text-white">{formatCurrency(downPaymentAmount)}</span>
           </div>
           <div className="p-3 bg-clear-day/40 dark:bg-white/5 rounded-lg">
-            <span className="block text-[10px] text-nordic-muted uppercase tracking-wider font-semibold">Est. Monthly</span>
+            <span className="block text-[10px] text-nordic-muted uppercase tracking-wider font-semibold">
+              {t('mortgage.estMonthly')}
+            </span>
             <span className="text-sm font-bold text-mosque dark:text-primary">{formatCurrency(monthlyPayment)}</span>
           </div>
         </div>

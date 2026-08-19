@@ -8,9 +8,9 @@ export interface SupportedLocale {
 }
 
 export const SUPPORTED_LOCALES: SupportedLocale[] = [
-  { code: 'es', label: 'Spanish', nativeLabel: 'Español', flag: 'ES' },
-  { code: 'en', label: 'English', nativeLabel: 'English', flag: 'EN' },
-  { code: 'fr', label: 'French', nativeLabel: 'Français', flag: 'FR' },
+  { code: 'es', label: 'Spanish', nativeLabel: 'Español', flag: '🇪🇸' },
+  { code: 'en', label: 'English', nativeLabel: 'English', flag: '🇬🇧' },
+  { code: 'fr', label: 'French', nativeLabel: 'Français', flag: '🇫🇷' },
 ];
 
 export const DEFAULT_LOCALE: Locale = 'es';
@@ -107,6 +107,23 @@ export interface TranslationDictionary {
     price: string;
     type: string;
     status: string;
+    garage: string;
+    aboutThisHome: string;
+  };
+  mortgage: {
+    estimatedPayment: string;
+    startingFrom: string;
+    withDown: string;
+    hideCalculator: string;
+    calculateMortgage: string;
+    customizeLoanDetails: string;
+    downPayment: string;
+    interestRate: string;
+    loanTerm: string;
+    fixedYears: string;
+    homePrice: string;
+    loanAmount: string;
+    estMonthly: string;
   };
   footer: {
     tagline: string;

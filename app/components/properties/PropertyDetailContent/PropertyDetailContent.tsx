@@ -194,7 +194,7 @@ export default function PropertyDetailContent({ property }: PropertyDetailConten
                 {garageVal}
               </span>
               <span className="text-[10px] uppercase tracking-wider text-nordic-muted font-semibold mt-1">
-                Garage
+                {t('details.garage')}
               </span>
             </div>
           </div>
@@ -203,7 +203,7 @@ export default function PropertyDetailContent({ property }: PropertyDetailConten
         {/* Description Text */}
         <div className="bg-white dark:bg-white/5 p-8 rounded-xl shadow-card border border-mosque/5 dark:border-white/10">
           <h2 className="text-lg font-semibold mb-4 text-nordic-dark dark:text-white">
-            {t('details.description')}
+            {t('details.aboutThisHome')}
           </h2>
           <div className="prose prose-slate max-w-none text-nordic-muted leading-relaxed text-sm">
             <p className="mb-4">
