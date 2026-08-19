@@ -2,12 +2,19 @@
 
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
 import { useCallback, useTransition, useState, useEffect } from 'react';
-
+import { useTranslation } from '@/lib/i18n/LanguageContext';
 import FilterModal from '@/app/components/properties/FilterModal';
 
-const CATEGORIES = ['All', 'House', 'Apartment', 'Villa', 'Penthouse'];
+const CATEGORY_ITEMS = [
+  { key: 'All', translationKey: 'hero.categories.all' },
+  { key: 'House', translationKey: 'hero.categories.house' },
+  { key: 'Apartment', translationKey: 'hero.categories.apartment' },
+  { key: 'Villa', translationKey: 'hero.categories.villa' },
+  { key: 'Penthouse', translationKey: 'hero.categories.penthouse' },
+];
 
 export default function HeroSection() {
+  const { t } = useTranslation();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -51,8 +58,8 @@ export default function HeroSection() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchInput]);
 
-  const handleCategoryClick = (cat: string) => {
-    updateParams({ type: cat });
+  const handleCategoryClick = (catKey: string) => {
+    updateParams({ type: catKey });
   };
 
   const hasActiveFilters = Boolean(
@@ -68,9 +75,9 @@ export default function HeroSection() {
     <section className="py-12 md:py-16">
       <div className="max-w-3xl mx-auto text-center space-y-8">
         <h1 className="text-4xl md:text-5xl lg:text-6xl font-light text-nordic-dark dark:text-white leading-tight">
-          Find your{' '}
+          {t('hero.titlePrefix')}{' '}
           <span className="relative inline-block">
-            <span className="relative z-10 font-medium">sanctuary</span>
+            <span className="relative z-10 font-medium">{t('hero.titleSanctuary')}</span>
             <span className="absolute bottom-2 left-0 w-full h-3 bg-mosque/20 -rotate-1 z-0"></span>
           </span>
           .
@@ -84,7 +91,7 @@ export default function HeroSection() {
           </div>
           <input
             className="block w-full pl-12 pr-4 py-4 rounded-xl border-none bg-white dark:bg-white/5 text-nordic-dark dark:text-white shadow-soft placeholder-nordic-muted/60 focus:ring-2 focus:ring-mosque focus:bg-white dark:focus:bg-white/10 transition-all text-lg outline-none"
-            placeholder="Search by city, neighborhood, or address..."
+            placeholder={t('hero.searchPlaceholder')}
             type="text"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
@@ -94,25 +101,25 @@ export default function HeroSection() {
             onClick={() => updateParams({ q: searchInput })}
             className="absolute inset-y-2 right-2 px-6 bg-mosque hover:bg-mosque/90 text-white font-medium rounded-lg transition-colors flex items-center justify-center shadow-lg shadow-mosque/20 cursor-pointer"
           >
-            Search
+            {t('hero.searchButton')}
           </button>
         </div>
 
         <div className="flex items-center justify-center gap-3 overflow-x-auto hide-scroll py-2 px-4 -mx-4">
-          {CATEGORIES.map((cat) => {
-            const isSelected = currentType === cat || (cat === 'All' && currentType === 'All');
+          {CATEGORY_ITEMS.map((cat) => {
+            const isSelected = currentType === cat.key || (cat.key === 'All' && currentType === 'All');
             return (
               <button
-                key={cat}
+                key={cat.key}
                 type="button"
-                onClick={() => handleCategoryClick(cat)}
+                onClick={() => handleCategoryClick(cat.key)}
                 className={`whitespace-nowrap px-5 py-2 rounded-full text-sm font-medium transition-all cursor-pointer ${
                   isSelected
                     ? 'bg-nordic-dark text-white shadow-lg shadow-nordic-dark/10 transition-transform hover:-translate-y-0.5'
                     : 'bg-white dark:bg-white/5 border border-nordic-dark/5 text-nordic-muted hover:text-nordic-dark hover:border-mosque/50 hover:bg-mosque/5'
                 }`}
               >
-                {cat}
+                {t(cat.translationKey)}
               </button>
             );
           })}
@@ -126,7 +133,7 @@ export default function HeroSection() {
                 : 'text-nordic-dark dark:text-white hover:bg-black/5 dark:hover:bg-white/5 border border-transparent'
             }`}
           >
-            <span className="material-icons text-base">tune</span> Filters
+            <span className="material-icons text-base">tune</span> {t('hero.filtersButton')}
             {hasActiveFilters && (
               <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
             )}
@@ -142,4 +149,3 @@ export default function HeroSection() {
     </section>
   );
 }
-

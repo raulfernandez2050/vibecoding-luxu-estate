@@ -5,3 +5,4 @@ export { Pagination } from './Pagination';
 export { default as PropertyGallery } from './PropertyGallery';
 export { default as PropertyMap } from './PropertyMap';
 export { default as MortgageCalculator } from './MortgageCalculator';
+export { default as PropertyDetailContent } from './PropertyDetailContent/PropertyDetailContent';

@@ -2,6 +2,7 @@
 
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import { useTransition } from 'react';
+import { useTranslation } from '@/lib/i18n/LanguageContext';
 import { PropertyCard } from '@/app/components/properties';
 import { Pagination } from '@/app/components/properties/Pagination';
 import { Property } from '@/lib/queries/properties';
@@ -22,6 +23,7 @@ export function PropertiesSection({
   totalPages,
   currentPage,
 }: PropertiesSectionProps) {
+  const { t } = useTranslation();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -39,12 +41,12 @@ export function PropertiesSection({
       <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
         <div>
           <h2 className="text-2xl font-light text-nordic-dark dark:text-white">
-            New in Market
+            {t('properties.newInMarket')}
           </h2>
           <p className="text-nordic-muted mt-1 text-sm">
             {isPending
-              ? 'Updating…'
-              : `Fresh opportunities added this week (${total} available).`}
+              ? t('properties.updating')
+              : t('properties.freshOpportunities', { total })}
           </p>
         </div>
       </div>
@@ -56,7 +58,7 @@ export function PropertiesSection({
             search_off
           </span>
           <p className="text-nordic-muted text-base">
-            No properties found matching your filters.
+            {t('properties.noPropertiesFound')}
           </p>
           <button
             type="button"
@@ -65,7 +67,7 @@ export function PropertiesSection({
             }}
             className="mt-4 px-4 py-2 bg-mosque text-white text-sm font-medium rounded-lg hover:bg-mosque/90 transition-colors cursor-pointer"
           >
-            Reset filters
+            {t('properties.resetFilters')}
           </button>
         </div>
       ) : (

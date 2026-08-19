@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter, usePathname, useSearchParams } from 'next/navigation';
+import { useTranslation } from '@/lib/i18n/LanguageContext';
 
 interface FilterModalProps {
   isOpen: boolean;
@@ -9,19 +10,20 @@ interface FilterModalProps {
   totalCount?: number;
 }
 
-const AMENITIES_LIST = [
-  { id: 'pool', label: 'Swimming Pool', icon: 'pool' },
-  { id: 'gym', label: 'Gym', icon: 'fitness_center' },
-  { id: 'parking', label: 'Parking', icon: 'local_parking' },
-  { id: 'ac', label: 'Air Conditioning', icon: 'ac_unit' },
-  { id: 'wifi', label: 'High-speed Wifi', icon: 'wifi' },
-  { id: 'patio', label: 'Patio / Terrace', icon: 'deck' },
-];
-
 export default function FilterModal({ isOpen, onClose, totalCount }: FilterModalProps) {
+  const { t } = useTranslation();
   const router = useRouter();
   const pathname = usePathname();
   const searchParams = useSearchParams();
+
+  const AMENITIES_LIST = [
+    { id: 'pool', labelKey: 'filterModal.amenityPool', icon: 'pool' },
+    { id: 'gym', labelKey: 'filterModal.amenityGym', icon: 'fitness_center' },
+    { id: 'parking', labelKey: 'filterModal.amenityGarage', icon: 'local_parking' },
+    { id: 'ac', labelKey: 'filterModal.amenityAirConditioning', icon: 'ac_unit' },
+    { id: 'wifi', labelKey: 'filterModal.amenitySmartHome', icon: 'wifi' },
+    { id: 'patio', labelKey: 'filterModal.amenityBalcony', icon: 'deck' },
+  ];
 
   // Initial filter state from URL searchParams
   const [location, setLocation] = useState(searchParams.get('loc') ?? '');
@@ -148,7 +150,7 @@ export default function FilterModal({ isOpen, onClose, totalCount }: FilterModal
         {/* Header */}
         <header className="px-8 py-6 border-b border-gray-100 dark:border-gray-800 flex justify-between items-center bg-white dark:bg-gray-900 sticky top-0 z-30">
           <h1 className="text-2xl font-semibold tracking-tight text-gray-900 dark:text-white">
-            Filters
+            {t('filterModal.title')}
           </h1>
           <button
             type="button"
@@ -165,7 +167,7 @@ export default function FilterModal({ isOpen, onClose, totalCount }: FilterModal
           {/* Section 1: Location */}
           <section>
             <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-3">
-              Location
+              {t('filterModal.location')}
             </label>
             <div className="relative group">
               <span className="material-icons absolute left-4 top-3.5 text-gray-400 group-focus-within:text-mosque transition-colors">
@@ -173,7 +175,7 @@ export default function FilterModal({ isOpen, onClose, totalCount }: FilterModal
               </span>
               <input
                 className="w-full pl-12 pr-4 py-3 bg-background-light dark:bg-gray-800 border-0 rounded-lg text-gray-900 dark:text-white placeholder-gray-400 focus:ring-2 focus:ring-mosque focus:bg-white dark:focus:bg-gray-800 transition-all shadow-sm outline-none"
-                placeholder="City, neighborhood, or address"
+                placeholder={t('filterModal.locationPlaceholder')}
                 type="text"
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
@@ -185,7 +187,7 @@ export default function FilterModal({ isOpen, onClose, totalCount }: FilterModal
           <section>
             <div className="flex justify-between items-end mb-4">
               <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                Price Range
+                {t('filterModal.priceRange')}
               </label>
               <span className="text-sm font-medium text-mosque">
                 {formattedMin} – {formattedMax}
@@ -205,7 +207,7 @@ export default function FilterModal({ isOpen, onClose, totalCount }: FilterModal
             <div className="grid grid-cols-2 gap-4">
               <div className="bg-background-light dark:bg-gray-800 p-3 rounded-lg border border-transparent focus-within:border-mosque/30 transition-colors">
                 <label className="block text-[10px] text-gray-500 uppercase font-medium mb-1">
-                  Min Price
+                  {t('filterModal.minPrice')}
                 </label>
                 <div className="flex items-center">
                   <span className="text-gray-400 mr-1">$</span>
@@ -220,7 +222,7 @@ export default function FilterModal({ isOpen, onClose, totalCount }: FilterModal
               </div>
               <div className="bg-background-light dark:bg-gray-800 p-3 rounded-lg border border-transparent focus-within:border-mosque/30 transition-colors">
                 <label className="block text-[10px] text-gray-500 uppercase font-medium mb-1">
-                  Max Price
+                  {t('filterModal.maxPrice')}
                 </label>
                 <div className="flex items-center">
                   <span className="text-gray-400 mr-1">$</span>
@@ -241,7 +243,7 @@ export default function FilterModal({ isOpen, onClose, totalCount }: FilterModal
             {/* Property Type */}
             <div className="space-y-3">
               <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider">
-                Property Type
+                {t('filterModal.propertyType')}
               </label>
               <div className="relative">
                 <select
@@ -249,11 +251,11 @@ export default function FilterModal({ isOpen, onClose, totalCount }: FilterModal
                   onChange={(e) => setPropertyType(e.target.value)}
                   className="w-full bg-background-light dark:bg-gray-800 border-0 rounded-lg py-3 pl-4 pr-10 text-gray-900 dark:text-white appearance-none focus:ring-2 focus:ring-mosque cursor-pointer outline-none"
                 >
-                  <option value="Any Type">Any Type</option>
-                  <option value="House">House</option>
-                  <option value="Apartment">Apartment</option>
-                  <option value="Villa">Villa</option>
-                  <option value="Penthouse">Penthouse</option>
+                  <option value="Any Type">{t('filterModal.any')}</option>
+                  <option value="House">{t('hero.categories.house')}</option>
+                  <option value="Apartment">{t('hero.categories.apartment')}</option>
+                  <option value="Villa">{t('hero.categories.villa')}</option>
+                  <option value="Penthouse">{t('hero.categories.penthouse')}</option>
                 </select>
                 <span className="material-icons absolute right-3 top-3 text-gray-400 pointer-events-none">
                   expand_more
@@ -266,7 +268,7 @@ export default function FilterModal({ isOpen, onClose, totalCount }: FilterModal
               {/* Beds */}
               <div className="flex justify-between items-center">
                 <span className="text-sm font-medium text-gray-900 dark:text-gray-100">
-                  Bedrooms
+                  {t('filterModal.bedrooms')}
                 </span>
                 <div className="flex items-center space-x-3 bg-background-light dark:bg-gray-800 rounded-full p-1">
                   <button
@@ -277,7 +279,7 @@ export default function FilterModal({ isOpen, onClose, totalCount }: FilterModal
                     <span className="material-icons text-base">remove</span>
                   </button>
                   <span className="text-sm font-semibold w-6 text-center">
-                    {beds > 0 ? `${beds}+` : 'Any'}
+                    {beds > 0 ? `${beds}+` : t('filterModal.any')}
                   </span>
                   <button
                     type="button"
@@ -292,7 +294,7 @@ export default function FilterModal({ isOpen, onClose, totalCount }: FilterModal
               {/* Baths */}
               <div className="flex justify-between items-center">
                 <span className="text-sm font-medium text-gray-900 dark:text-gray-100">
-                  Bathrooms
+                  {t('filterModal.bathrooms')}
                 </span>
                 <div className="flex items-center space-x-3 bg-background-light dark:bg-gray-800 rounded-full p-1">
                   <button
@@ -303,7 +305,7 @@ export default function FilterModal({ isOpen, onClose, totalCount }: FilterModal
                     <span className="material-icons text-base">remove</span>
                   </button>
                   <span className="text-sm font-semibold w-6 text-center">
-                    {baths > 0 ? `${baths}+` : 'Any'}
+                    {baths > 0 ? `${baths}+` : t('filterModal.any')}
                   </span>
                   <button
                     type="button"
@@ -320,7 +322,7 @@ export default function FilterModal({ isOpen, onClose, totalCount }: FilterModal
           {/* Section 4: Amenities */}
           <section>
             <label className="block text-xs font-semibold text-gray-500 dark:text-gray-400 uppercase tracking-wider mb-4">
-              Amenities &amp; Features
+              {t('filterModal.amenities')}
             </label>
             <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
               {AMENITIES_LIST.map((item) => {
@@ -345,7 +347,7 @@ export default function FilterModal({ isOpen, onClose, totalCount }: FilterModal
                       >
                         {item.icon}
                       </span>
-                      {item.label}
+                      {t(item.labelKey)}
                     </div>
                     {isChecked && (
                       <div className="absolute top-2 right-2 w-2 h-2 bg-mosque rounded-full" />
@@ -364,14 +366,14 @@ export default function FilterModal({ isOpen, onClose, totalCount }: FilterModal
             onClick={handleClearAll}
             className="text-sm font-medium text-gray-500 hover:text-gray-900 dark:text-gray-400 dark:hover:text-white transition-colors underline decoration-gray-300 underline-offset-4 cursor-pointer"
           >
-            Clear all filters
+            {t('filterModal.resetAll')}
           </button>
           <button
             type="button"
             onClick={handleApply}
             className="bg-mosque hover:bg-mosque/90 text-white px-8 py-3 rounded-lg font-medium shadow-lg shadow-mosque/30 transition-all hover:shadow-mosque/40 flex items-center gap-2 transform active:scale-95 cursor-pointer"
           >
-            {totalCount !== undefined ? `Show ${totalCount} Homes` : 'Apply Filters'}
+            {totalCount !== undefined ? `Show ${totalCount} Homes` : t('filterModal.applyFilters')}
             <span className="material-icons text-sm">arrow_forward</span>
           </button>
         </footer>

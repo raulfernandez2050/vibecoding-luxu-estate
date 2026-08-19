@@ -4,12 +4,14 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { Property } from '@/app/data/mockProperties';
+import { useTranslation } from '@/lib/i18n/LanguageContext';
 
 interface PropertyCardProps {
   property: Property;
 }
 
 export default function PropertyCard({ property }: PropertyCardProps) {
+  const { t } = useTranslation();
   const router = useRouter();
   const [isFavorite, setIsFavorite] = useState(false);
   const [isFeatured, setIsFeatured] = useState(Boolean(property.is_featured));
@@ -17,6 +19,21 @@ export default function PropertyCard({ property }: PropertyCardProps) {
 
   const badgeBg =
     property.type === 'FOR RENT' ? 'bg-mosque/90' : 'bg-nordic-dark/90';
+
+  const translatedBadge =
+    property.type === 'FOR RENT'
+      ? t('properties.forRent')
+      : property.type === 'FOR SALE'
+      ? t('properties.forSale')
+      : property.type;
+
+  const translatedPeriod = property.period
+    ? property.period.includes('month')
+      ? t('properties.perMonth')
+      : property.period.includes('year')
+      ? t('properties.perYear')
+      : property.period
+    : '';
 
   const handleToggleFeatured = async (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -55,8 +72,9 @@ export default function PropertyCard({ property }: PropertyCardProps) {
 
   return (
     <article
-      className={`bg-white dark:bg-white/5 rounded-xl overflow-hidden shadow-card hover:shadow-soft transition-all duration-300 group cursor-pointer h-full flex flex-col ${property.visibility || ''
-        }`}
+      className={`bg-white dark:bg-white/5 rounded-xl overflow-hidden shadow-card hover:shadow-soft transition-all duration-300 group cursor-pointer h-full flex flex-col ${
+        property.visibility || ''
+      }`}
     >
       <Link href={href} className="flex flex-col flex-grow">
         <div className="relative aspect-[4/3] overflow-hidden">
@@ -74,10 +92,11 @@ export default function PropertyCard({ property }: PropertyCardProps) {
               onClick={handleToggleFeatured}
               disabled={isUpdatingFeatured}
               title={isFeatured ? 'Remove from Featured' : 'Mark as Featured'}
-              className={`p-2 rounded-full backdrop-blur-md transition-all cursor-pointer ${isFeatured
+              className={`p-2 rounded-full backdrop-blur-md transition-all cursor-pointer ${
+                isFeatured
                   ? 'bg-amber-500 text-white shadow-md shadow-amber-500/30'
                   : 'bg-white/90 dark:bg-black/50 text-nordic-dark dark:text-white hover:bg-amber-500 hover:text-white'
-                } ${isUpdatingFeatured ? 'opacity-50 cursor-wait' : ''}`}
+              } ${isUpdatingFeatured ? 'opacity-50 cursor-wait' : ''}`}
               aria-label="Toggle featured"
             >
               <span className="material-icons text-lg block">
@@ -93,10 +112,11 @@ export default function PropertyCard({ property }: PropertyCardProps) {
                 e.stopPropagation();
                 setIsFavorite(!isFavorite);
               }}
-              className={`p-2 rounded-full backdrop-blur-md transition-colors cursor-pointer ${isFavorite
+              className={`p-2 rounded-full backdrop-blur-md transition-colors cursor-pointer ${
+                isFavorite
                   ? 'bg-mosque text-white'
                   : 'bg-white/90 dark:bg-black/50 text-nordic-dark dark:text-white hover:bg-mosque hover:text-white'
-                }`}
+              }`}
               aria-label="Save to favorites"
             >
               <span className="material-icons text-lg block">
@@ -109,16 +129,16 @@ export default function PropertyCard({ property }: PropertyCardProps) {
           <div
             className={`absolute bottom-3 left-3 ${badgeBg} text-white text-xs font-bold px-2 py-1 rounded`}
           >
-            {property.type}
+            {translatedBadge}
           </div>
         </div>
         <div className="p-4 flex flex-col flex-grow">
           <div className="flex justify-between items-baseline mb-2">
             <h3 className="font-bold text-lg text-nordic-dark dark:text-white">
               {property.price}
-              {property.period && (
+              {translatedPeriod && (
                 <span className="text-sm font-normal text-nordic-muted">
-                  {property.period}
+                  {' '}{translatedPeriod}
                 </span>
               )}
             </h3>
@@ -130,11 +150,11 @@ export default function PropertyCard({ property }: PropertyCardProps) {
           <div className="mt-auto flex items-center justify-between pt-3 border-t border-gray-100 dark:border-white/10">
             <div className="flex items-center gap-1 text-nordic-muted text-xs">
               <span className="material-icons text-sm text-mosque/80">king_bed</span>{' '}
-              {property.beds}
+              {property.beds} {t('properties.beds')}
             </div>
             <div className="flex items-center gap-1 text-nordic-muted text-xs">
               <span className="material-icons text-sm text-mosque/80">bathtub</span>{' '}
-              {property.baths}
+              {property.baths} {t('properties.baths')}
             </div>
             <div className="flex items-center gap-1 text-nordic-muted text-xs">
               <span className="material-icons text-sm text-mosque/80">

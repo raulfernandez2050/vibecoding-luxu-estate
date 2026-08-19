@@ -4,12 +4,14 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { FeaturedCollection } from '@/app/data/mockProperties';
+import { useTranslation } from '@/lib/i18n/LanguageContext';
 
 interface CollectionCardProps {
   collection: FeaturedCollection & { is_featured?: boolean; slug?: string | null };
 }
 
 export default function CollectionCard({ collection }: CollectionCardProps) {
+  const { t } = useTranslation();
   const router = useRouter();
   const [isFavorite, setIsFavorite] = useState(false);
   const [isFeatured, setIsFeatured] = useState(
@@ -62,7 +64,7 @@ export default function CollectionCard({ collection }: CollectionCardProps) {
             className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           />
           <div className="absolute top-4 left-4 bg-white/90 dark:bg-black/80 backdrop-blur-sm px-3 py-1 rounded-full text-xs font-semibold uppercase tracking-wider text-nordic-dark dark:text-white">
-            {collection.badge || 'FEATURED'}
+            {collection.badge || t('featured.badge')}
           </div>
 
           {/* Action Buttons */}
@@ -124,10 +126,10 @@ export default function CollectionCard({ collection }: CollectionCardProps) {
           </div>
           <div className="flex items-center gap-6 mt-6 pt-6 border-t border-nordic-dark/5 dark:border-white/10">
             <div className="flex items-center gap-2 text-nordic-muted text-sm">
-              <span className="material-icons text-lg">king_bed</span> {collection.beds} Beds
+              <span className="material-icons text-lg">king_bed</span> {collection.beds} {t('properties.beds')}
             </div>
             <div className="flex items-center gap-2 text-nordic-muted text-sm">
-              <span className="material-icons text-lg">bathtub</span> {collection.baths} Baths
+              <span className="material-icons text-lg">bathtub</span> {collection.baths} {t('properties.baths')}
             </div>
             <div className="flex items-center gap-2 text-nordic-muted text-sm">
               <span className="material-icons text-lg">square_foot</span> {collection.area}
