@@ -2,9 +2,10 @@
 
 import Image from 'next/image';
 import { useTranslation } from '@/lib/i18n/LanguageContext';
-import { PropertyGallery } from '../PropertyGallery';
-import { PropertyMap } from '../PropertyMap';
-import { MortgageCalculator } from '../MortgageCalculator';
+import PropertyGallery from '../PropertyGallery';
+import PropertyMap from '../PropertyMap';
+import MortgageCalculator from '../MortgageCalculator';
+
 
 interface PropertyDetailContentProps {
   property: {
