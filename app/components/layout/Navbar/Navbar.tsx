@@ -87,32 +87,47 @@ export default function Navbar() {
 
               {/* User Profile / Login */}
               {user ? (
-                <button
-                  onClick={() => setAuthModalOpen(true)}
-                  aria-label={t('navbar.profile')}
-                  className="flex items-center gap-2 pl-2 border-l border-nordic-dark/10 dark:border-white/10 cursor-pointer"
-                >
-                  <div className="w-9 h-9 rounded-full bg-gray-200 overflow-hidden ring-2 ring-mosque/50 hover:ring-mosque transition-all">
-                    {user.user_metadata?.avatar_url ? (
-                      <img
-                        alt={user.user_metadata?.full_name || 'Profile'}
-                        className="w-full h-full object-cover"
-                        src={user.user_metadata.avatar_url}
-                      />
-                    ) : (
-                      <div className="w-full h-full bg-mosque text-white flex items-center justify-center font-semibold text-xs">
-                        {(user.email?.[0] || 'U').toUpperCase()}
-                      </div>
-                    )}
+                <div className="relative group pl-2 border-l border-nordic-dark/10 dark:border-white/10">
+                  <button
+                    onClick={() => setAuthModalOpen(true)}
+                    aria-label={t('navbar.profile')}
+                    className="flex items-center gap-2 cursor-pointer"
+                  >
+                    <div className="w-9 h-9 rounded-full bg-gray-200 overflow-hidden ring-2 ring-mosque/50 hover:ring-mosque transition-all">
+                      {user.user_metadata?.avatar_url ? (
+                        <img
+                          alt={user.user_metadata?.full_name || 'Profile'}
+                          className="w-full h-full object-cover"
+                          src={user.user_metadata.avatar_url}
+                        />
+                      ) : (
+                        <div className="w-full h-full bg-mosque text-white flex items-center justify-center font-semibold text-xs">
+                          {(user.email?.[0] || 'U').toUpperCase()}
+                        </div>
+                      )}
+                    </div>
+                  </button>
+                  {/* Sign-out dropdown */}
+                  <div className="absolute right-0 top-full mt-2 w-44 bg-white dark:bg-nordic-dark border border-gray-100 dark:border-white/10 rounded-xl shadow-lg py-1 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150 z-50">
+                    <div className="px-3 py-2 border-b border-gray-100 dark:border-white/10">
+                      <p className="text-xs font-medium text-nordic-dark dark:text-white truncate">{user.user_metadata?.full_name || user.email}</p>
+                    </div>
+                    <button
+                      onClick={async () => { await supabase.auth.signOut(); setUser(null); }}
+                      className="w-full flex items-center gap-2 px-3 py-2 text-sm text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 transition-colors"
+                    >
+                      <span className="material-icons text-base">logout</span>
+                      {t('navbar.signOut')}
+                    </button>
                   </div>
-                </button>
+                </div>
               ) : (
                 <div className="flex items-center gap-2 pl-2 border-l border-nordic-dark/10 dark:border-white/10">
                   <button
                     onClick={() => setAuthModalOpen(true)}
                     className="px-4 py-2 text-sm font-semibold bg-nordic-dark dark:bg-white text-white dark:text-nordic-dark rounded-xl hover:opacity-90 transition-opacity shadow-sm cursor-pointer"
                   >
-                    Iniciar Sesión
+                    {t('navbar.signIn')}
                   </button>
                 </div>
               )}

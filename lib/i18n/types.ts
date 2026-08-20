@@ -24,6 +24,23 @@ export interface TranslationDictionary {
     search: string;
     notifications: string;
     profile: string;
+    signIn: string;
+    signOut: string;
+  };
+  auth: {
+    welcomeTitle: string;
+    welcomeSubtitle: string;
+    continueWithGoogle: string;
+    continueWithGitHub: string;
+    dontHaveAccount: string;
+    signUp: string;
+    privacyPolicy: string;
+    termsOfService: string;
+    helpCenter: string;
+    accountTitle: string;
+    loggedSuccess: string;
+    signOut: string;
+    backToHome: string;
   };
   hero: {
     titlePrefix: string;
