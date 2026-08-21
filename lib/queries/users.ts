@@ -14,7 +14,7 @@ export async function getUsers(): Promise<AdminUser[]> {
 
   // 1. Fetch all users from Auth (requires Service Role)
   const { data: authData, error: authError } = await supabase.auth.admin.listUsers();
-  
+
   if (authError) {
     console.error('Error fetching auth users:', authError);
     return [];
