@@ -80,7 +80,10 @@ export default function PropertyCard({ property }: PropertyCardProps) {
         <div className="relative aspect-[4/3] overflow-hidden">
           <img
             alt={property.alt}
-            src={property.images && property.images.length > 0 ? property.images[0] : ''}
+            src={property.images && property.images.length > 0 && property.images[0].trim() ? property.images[0] : 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80'}
+            onError={(e) => {
+              e.currentTarget.src = 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80';
+            }}
             className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
           />
 

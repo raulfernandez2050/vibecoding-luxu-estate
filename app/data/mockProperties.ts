@@ -20,7 +20,7 @@ export interface Property {
   period?: string;
   type: 'FOR SALE' | 'FOR RENT';
   category: 'buy' | 'rent';
-  propertyType: 'House' | 'Apartment' | 'Villa' | 'Penthouse';
+  propertyType: 'House' | 'Apartment' | 'Villa' | 'Penthouse' | 'Commercial';
   beds: number;
   baths: number;
   area: string;

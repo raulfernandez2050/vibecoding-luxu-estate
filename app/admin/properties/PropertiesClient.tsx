@@ -1,6 +1,8 @@
 'use client';
 
 import { useState, useMemo } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import type { Property } from '@/lib/queries/properties';
 
 interface PropertiesClientProps {
@@ -12,21 +14,11 @@ export default function PropertiesClient({
   initialProperties,
   totalProperties,
 }: PropertiesClientProps) {
+  const router = useRouter();
   const [propertiesList, setPropertiesList] = useState<Property[]>(initialProperties);
   const [searchTerm, setSearchTerm] = useState('');
   const [activeFilter, setActiveFilter] = useState<'all' | 'buy' | 'rent' | 'featured'>('all');
   const [currentPage, setCurrentPage] = useState(1);
-  const [isAddModalOpen, setIsAddModalOpen] = useState(false);
-
-  // Form states for Add Property
-  const [title, setTitle] = useState('');
-  const [location, setLocation] = useState('');
-  const [price, setPrice] = useState('');
-  const [propertyType, setPropertyType] = useState<'House' | 'Apartment' | 'Villa' | 'Penthouse'>('Villa');
-  const [category, setCategory] = useState<'buy' | 'rent'>('buy');
-  const [beds, setBeds] = useState(3);
-  const [baths, setBaths] = useState(2);
-  const [area, setArea] = useState('2,200 sqft');
 
   const pageSize = 5;
 
@@ -66,47 +58,6 @@ export default function PropertiesClient({
     }
   };
 
-  const handleAddPropertySubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!title || !price) return;
-
-    const newProp: Property = {
-      id: `prop-${Date.now()}`,
-      title,
-      location: location || 'Copenhagen, Denmark',
-      price: price.startsWith('$') ? price : `$${price}`,
-      period: category === 'rent' ? '/month' : null,
-      type: category === 'buy' ? 'FOR SALE' : 'FOR RENT',
-      category,
-      property_type: propertyType,
-      beds: Number(beds),
-      baths: Number(baths),
-      area: area || '2,000 sqft',
-      images: ['https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80'],
-      alt: title,
-      is_featured: false,
-      badge: category === 'buy' ? 'FOR SALE' : 'FOR RENT',
-      created_at: new Date().toISOString(),
-      slug: title.toLowerCase().replace(/[^a-z0-9]+/g, '-'),
-      description: null,
-      amenities: null,
-      garage: null,
-      latitude: null,
-      longitude: null,
-      agent_name: null,
-      agent_title: null,
-      agent_avatar: null,
-    };
-
-    setPropertiesList([newProp, ...propertiesList]);
-    setIsAddModalOpen(false);
-    // Reset form
-    setTitle('');
-    setLocation('');
-    setPrice('');
-    alert('Propiedad agregada exitosamente.');
-  };
-
   const handleDeleteProperty = (id: string) => {
     if (confirm('¿Estás seguro de eliminar esta propiedad?')) {
       setPropertiesList(propertiesList.filter((p) => p.id !== id));
@@ -125,7 +76,7 @@ export default function PropertiesClient({
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          {/* Filter dropdown / Toggle */}
+          {/* Filter dropdown */}
           <div className="relative inline-block text-left">
             <select
               value={activeFilter}
@@ -142,14 +93,14 @@ export default function PropertiesClient({
             </select>
           </div>
 
-          {/* Add New Property Button */}
-          <button
-            onClick={() => setIsAddModalOpen(true)}
+          {/* Add New Property Link */}
+          <Link
+            href="/admin/properties/new"
             className="bg-[#006655] hover:bg-[#004d40] text-white px-5 py-2.5 rounded-lg text-sm font-medium shadow-md shadow-[#006655]/20 transition-all transform hover:-translate-y-0.5 inline-flex items-center gap-2"
           >
             <span className="material-icons text-base">add</span>
             Add New Property
-          </button>
+          </Link>
         </div>
       </div>
 
@@ -224,15 +175,20 @@ export default function PropertiesClient({
               <div className="col-span-12 md:col-span-6 flex gap-4 items-center">
                 <div className="relative h-20 w-28 flex-shrink-0 rounded-lg overflow-hidden bg-gray-200 shadow-sm">
                   <img
-                    src={property.images?.[0] || 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80'}
+                    src={property.images?.[0] && property.images[0].trim() ? property.images[0] : 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80'}
                     alt={property.alt || property.title}
+                    onError={(e) => {
+                      e.currentTarget.src = 'https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=800&q=80';
+                    }}
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
                 <div>
-                  <h3 className="text-base font-bold text-[#19322F] group-hover:text-[#006655] transition-colors cursor-pointer">
-                    {property.title}
-                  </h3>
+                  <Link href={`/admin/properties/${property.id}/edit`}>
+                    <h3 className="text-base font-bold text-[#19322F] group-hover:text-[#006655] transition-colors cursor-pointer">
+                      {property.title}
+                    </h3>
+                  </Link>
                   <p className="text-sm text-gray-500">{property.location}</p>
                   <div className="flex items-center gap-3 mt-1.5 text-xs text-gray-400">
                     <span className="flex items-center gap-1">
@@ -273,13 +229,13 @@ export default function PropertiesClient({
 
               {/* Actions */}
               <div className="col-span-12 md:col-span-2 flex items-center justify-end gap-2">
-                <button
-                  onClick={() => alert(`Edit property ID: ${property.id}`)}
+                <Link
+                  href={`/admin/properties/${property.id}/edit`}
                   className="p-2 rounded-lg text-gray-400 hover:text-[#006655] hover:bg-[#D9ECC8]/40 transition-all"
                   title="Edit Property"
                 >
                   <span className="material-icons text-xl">edit</span>
-                </button>
+                </Link>
                 <button
                   onClick={() => handleDeleteProperty(property.id)}
                   className="p-2 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 transition-all"
@@ -344,136 +300,6 @@ export default function PropertiesClient({
           </div>
         )}
       </div>
-
-      {/* Add Property Modal */}
-      {isAddModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4 animate-fade-in">
-          <div className="bg-white rounded-2xl p-6 w-full max-w-lg shadow-2xl border border-gray-100">
-            <div className="flex justify-between items-center mb-4">
-              <h3 className="text-xl font-bold text-[#19322F]">Add New Property</h3>
-              <button
-                onClick={() => setIsAddModalOpen(false)}
-                className="text-gray-400 hover:text-gray-600 transition-colors"
-              >
-                <span className="material-icons">close</span>
-              </button>
-            </div>
-
-            <form onSubmit={handleAddPropertySubmit} className="space-y-4">
-              <div>
-                <label className="block text-xs font-semibold text-[#19322F] mb-1 uppercase tracking-wider">
-                  Property Title
-                </label>
-                <input
-                  type="text"
-                  value={title}
-                  onChange={(e) => setTitle(e.target.value)}
-                  placeholder="e.g. The Glass Pavilion"
-                  className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-[#006655] focus:outline-none"
-                  required
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-semibold text-[#19322F] mb-1 uppercase tracking-wider">
-                    Price
-                  </label>
-                  <input
-                    type="text"
-                    value={price}
-                    onChange={(e) => setPrice(e.target.value)}
-                    placeholder="$1,250,000"
-                    className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-[#006655] focus:outline-none"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-semibold text-[#19322F] mb-1 uppercase tracking-wider">
-                    Category
-                  </label>
-                  <select
-                    value={category}
-                    onChange={(e) => setCategory(e.target.value as 'buy' | 'rent')}
-                    className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-[#006655] focus:outline-none bg-white"
-                  >
-                    <option value="buy">For Sale</option>
-                    <option value="rent">For Rent</option>
-                  </select>
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-[#19322F] mb-1 uppercase tracking-wider">
-                  Location / Address
-                </label>
-                <input
-                  type="text"
-                  value={location}
-                  onChange={(e) => setLocation(e.target.value)}
-                  placeholder="12 Willow Creek Ln, Copenhagen"
-                  className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-[#006655] focus:outline-none"
-                  required
-                />
-              </div>
-
-              <div className="grid grid-cols-3 gap-3">
-                <div>
-                  <label className="block text-xs font-semibold text-[#19322F] mb-1 uppercase tracking-wider">
-                    Beds
-                  </label>
-                  <input
-                    type="number"
-                    value={beds}
-                    onChange={(e) => setBeds(Number(e.target.value))}
-                    className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-[#006655] focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-[#19322F] mb-1 uppercase tracking-wider">
-                    Baths
-                  </label>
-                  <input
-                    type="number"
-                    value={baths}
-                    onChange={(e) => setBaths(Number(e.target.value))}
-                    className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-[#006655] focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-[#19322F] mb-1 uppercase tracking-wider">
-                    Area
-                  </label>
-                  <input
-                    type="text"
-                    value={area}
-                    onChange={(e) => setArea(e.target.value)}
-                    placeholder="2,450 sqft"
-                    className="w-full px-3.5 py-2.5 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-[#006655] focus:outline-none"
-                  />
-                </div>
-              </div>
-
-              <div className="flex justify-end gap-3 pt-4 border-t border-gray-100">
-                <button
-                  type="button"
-                  onClick={() => setIsAddModalOpen(false)}
-                  className="px-4 py-2 text-sm font-medium text-gray-600 hover:bg-gray-100 rounded-lg transition-colors"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-5 py-2 text-sm font-medium text-white bg-[#006655] hover:bg-[#004d40] rounded-lg transition-colors shadow-sm"
-                >
-                  Save Property
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
     </div>
   );
 }
