@@ -16,6 +16,7 @@ export interface Property {
   images: string[];
   alt: string;
   is_featured: boolean;
+  is_active?: boolean;
   badge: string | null;
   created_at: string;
   // Detail-page fields
@@ -79,6 +80,7 @@ export async function getProperties({
     .from('properties')
     .select('*', { count: 'exact' })
     .eq('is_featured', false)
+    .eq('is_active', true)
     .order('created_at', { ascending: false })
     .range(from, to);
 
@@ -93,9 +95,9 @@ export async function getProperties({
   }
 
   if (searchQuery.trim()) {
-    query = query.or(
-      `title.ilike.%${searchQuery}%,location.ilike.%${searchQuery}%,price.ilike.%${searchQuery}%`
-    );
+    const q = searchQuery.trim();
+    // ilike is case-insensitive in PostgreSQL — search title first, then location as fallback
+    query = query.or(`title.ilike.%${q}%,location.ilike.%${q}%`);
   }
 
   if (location.trim()) {
@@ -130,11 +132,11 @@ export async function getProperties({
 
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase().trim();
+      // Title-first search: exact partial match on title (case-insensitive), with location as secondary
       filtered = filtered.filter(
         (p) =>
           p.title.toLowerCase().includes(q) ||
-          p.location.toLowerCase().includes(q) ||
-          p.price.toLowerCase().includes(q)
+          p.location.toLowerCase().includes(q)
       );
     }
 
@@ -217,6 +219,7 @@ export async function getFeaturedCollections(): Promise<Property[]> {
     .from('properties')
     .select('*')
     .eq('is_featured', true)
+    .eq('is_active', true)
     .order('created_at', { ascending: false })
     .limit(2);
 
@@ -505,6 +508,7 @@ function sanitizePropertyPayload(data: Partial<Property>) {
     'images',
     'alt',
     'is_featured',
+    'is_active',
     'badge',
     'created_at',
     'slug',
@@ -587,5 +591,41 @@ export async function saveProperty(propertyData: Partial<Property>): Promise<{ s
   } catch (err: any) {
     console.error('Error saving property:', err);
     return { success: false, error: err?.message || 'Failed to save property' };
+  }
+}
+
+/**
+ * Deactivate a property (soft delete) — bypasses RLS via admin API endpoint
+ */
+export async function deactivateProperty(id: string): Promise<boolean> {
+  try {
+    const res = await fetch('/api/admin/properties/toggle-active', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, is_active: false }),
+    });
+    const result = await res.json();
+    return res.ok && result.success;
+  } catch (err) {
+    console.error('Error deactivating property:', err);
+    return false;
+  }
+}
+
+/**
+ * Reactivate a previously deactivated property — bypasses RLS via admin API endpoint
+ */
+export async function reactivateProperty(id: string): Promise<boolean> {
+  try {
+    const res = await fetch('/api/admin/properties/toggle-active', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ id, is_active: true }),
+    });
+    const result = await res.json();
+    return res.ok && result.success;
+  } catch (err) {
+    console.error('Error reactivating property:', err);
+    return false;
   }
 }

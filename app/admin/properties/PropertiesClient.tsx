@@ -4,6 +4,7 @@ import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import type { Property } from '@/lib/queries/properties';
+import { deactivateProperty, reactivateProperty } from '@/lib/queries/properties';
 
 interface PropertiesClientProps {
   initialProperties: Property[];
@@ -17,7 +18,7 @@ export default function PropertiesClient({
   const router = useRouter();
   const [propertiesList, setPropertiesList] = useState<Property[]>(initialProperties);
   const [searchTerm, setSearchTerm] = useState('');
-  const [activeFilter, setActiveFilter] = useState<'all' | 'buy' | 'rent' | 'featured'>('all');
+  const [activeFilter, setActiveFilter] = useState<'all' | 'buy' | 'rent' | 'featured' | 'inactive'>('all');
   const [currentPage, setCurrentPage] = useState(1);
 
   const pageSize = 5;
@@ -30,6 +31,11 @@ export default function PropertiesClient({
         p.location.toLowerCase().includes(searchTerm.toLowerCase()) ||
         p.price.toLowerCase().includes(searchTerm.toLowerCase());
 
+      if (activeFilter === 'inactive') return matchesSearch && p.is_active === false;
+
+      // For all other filters, only show active properties
+      if (p.is_active === false) return false;
+
       let matchesFilter = true;
       if (activeFilter === 'buy') matchesFilter = p.category === 'buy';
       if (activeFilter === 'rent') matchesFilter = p.category === 'rent';
@@ -41,8 +47,9 @@ export default function PropertiesClient({
 
   // Stats calculation
   const totalListingsCount = propertiesList.length > 0 ? propertiesList.length : totalProperties;
-  const activeCount = propertiesList.filter((p) => !p.is_featured).length;
-  const featuredCount = propertiesList.filter((p) => p.is_featured).length;
+  const activeCount = propertiesList.filter((p) => p.is_active !== false && !p.is_featured).length;
+  const featuredCount = propertiesList.filter((p) => p.is_featured && p.is_active !== false).length;
+  const inactiveCount = propertiesList.filter((p) => p.is_active === false).length;
 
   // Pagination calculation
   const totalCount = filteredProperties.length;
@@ -58,9 +65,20 @@ export default function PropertiesClient({
     }
   };
 
-  const handleDeleteProperty = (id: string) => {
-    if (confirm('¿Estás seguro de eliminar esta propiedad?')) {
-      setPropertiesList(propertiesList.filter((p) => p.id !== id));
+  const handleToggleActive = async (id: string, currentlyActive: boolean) => {
+    const action = currentlyActive ? 'desactivar' : 'activar';
+    if (!confirm(`¿Estás seguro de ${action} esta propiedad?`)) return;
+
+    const success = currentlyActive
+      ? await deactivateProperty(id)
+      : await reactivateProperty(id);
+
+    if (success) {
+      setPropertiesList((prev) =>
+        prev.map((p) => p.id === id ? { ...p, is_active: !currentlyActive } : p)
+      );
+    } else {
+      alert(`No se pudo ${action} la propiedad. Intenta de nuevo.`);
     }
   };
 
@@ -86,10 +104,11 @@ export default function PropertiesClient({
               }}
               className="bg-white border border-gray-200 text-[#19322F] hover:bg-gray-50 px-4 py-2.5 rounded-lg text-sm font-medium transition-colors shadow-sm cursor-pointer outline-none"
             >
-              <option value="all">Filter: All Properties</option>
+              <option value="all">Filter: All Active</option>
               <option value="buy">For Sale (Buy)</option>
               <option value="rent">For Rent</option>
               <option value="featured">Featured Collections</option>
+              <option value="inactive">⚫ Inactive / Deactivated</option>
             </select>
           </div>
 
@@ -108,16 +127,6 @@ export default function PropertiesClient({
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-8">
         <div className="bg-white p-5 rounded-xl border border-[#006655]/10 shadow-sm flex items-center justify-between">
           <div>
-            <p className="text-sm font-medium text-gray-500">Total Listings</p>
-            <p className="text-2xl font-bold text-[#19322F] mt-1">{totalListingsCount}</p>
-          </div>
-          <div className="h-10 w-10 rounded-full bg-[#006655]/10 flex items-center justify-center text-[#006655]">
-            <span className="material-icons">apartment</span>
-          </div>
-        </div>
-
-        <div className="bg-white p-5 rounded-xl border border-[#006655]/10 shadow-sm flex items-center justify-between">
-          <div>
             <p className="text-sm font-medium text-gray-500">Active Properties</p>
             <p className="text-2xl font-bold text-[#19322F] mt-1">{activeCount}</p>
           </div>
@@ -133,6 +142,16 @@ export default function PropertiesClient({
           </div>
           <div className="h-10 w-10 rounded-full bg-amber-100 flex items-center justify-center text-amber-700">
             <span className="material-icons">star</span>
+          </div>
+        </div>
+
+        <div className="bg-white p-5 rounded-xl border border-red-50 shadow-sm flex items-center justify-between">
+          <div>
+            <p className="text-sm font-medium text-gray-500">Inactive</p>
+            <p className="text-2xl font-bold text-[#19322F] mt-1">{inactiveCount}</p>
+          </div>
+          <div className="h-10 w-10 rounded-full bg-red-50 flex items-center justify-center text-red-400">
+            <span className="material-icons">visibility_off</span>
           </div>
         </div>
       </div>
@@ -214,7 +233,12 @@ export default function PropertiesClient({
 
               {/* Status */}
               <div className="col-span-6 md:col-span-2">
-                {property.is_featured ? (
+                {property.is_active === false ? (
+                  <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-red-50 text-red-600 border border-red-200">
+                    <span className="w-1.5 h-1.5 rounded-full bg-red-500 mr-1.5"></span>
+                    Inactive
+                  </span>
+                ) : property.is_featured ? (
                   <span className="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-amber-100 text-amber-800 border border-amber-200">
                     <span className="w-1.5 h-1.5 rounded-full bg-amber-500 mr-1.5"></span>
                     Featured
@@ -237,11 +261,17 @@ export default function PropertiesClient({
                   <span className="material-icons text-xl">edit</span>
                 </Link>
                 <button
-                  onClick={() => handleDeleteProperty(property.id)}
-                  className="p-2 rounded-lg text-gray-400 hover:text-red-600 hover:bg-red-50 transition-all"
-                  title="Delete Property"
+                  onClick={() => handleToggleActive(property.id, property.is_active !== false)}
+                  className={`p-2 rounded-lg transition-all ${
+                    property.is_active === false
+                      ? 'text-green-500 hover:text-green-700 hover:bg-green-50'
+                      : 'text-gray-400 hover:text-red-500 hover:bg-red-50'
+                  }`}
+                  title={property.is_active === false ? 'Reactivar propiedad' : 'Desactivar propiedad'}
                 >
-                  <span className="material-icons text-xl">delete_outline</span>
+                  <span className="material-icons text-xl">
+                    {property.is_active === false ? 'visibility' : 'visibility_off'}
+                  </span>
                 </button>
               </div>
             </div>

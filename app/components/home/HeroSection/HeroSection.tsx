@@ -25,6 +25,7 @@ export default function HeroSection() {
 
   const [searchInput, setSearchInput] = useState(currentSearch);
   const [isFilterModalOpen, setIsFilterModalOpen] = useState(false);
+  const [isTyping, setIsTyping] = useState(false);
 
   // Sync input when URL changes (e.g., back navigation)
   useEffect(() => {
@@ -49,11 +50,17 @@ export default function HeroSection() {
     [router, pathname, searchParams]
   );
 
-  // Debounced search
+  // Debounced search — 300ms for snappy but not over-eager requests
   useEffect(() => {
+    if (searchInput === currentSearch) {
+      setIsTyping(false);
+      return;
+    }
+    setIsTyping(true);
     const timer = setTimeout(() => {
+      setIsTyping(false);
       updateParams({ q: searchInput });
-    }, 400);
+    }, 300);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchInput]);
@@ -89,15 +96,26 @@ export default function HeroSection() {
             </span>
           </div>
           <input
-            className="block w-full pl-12 pr-4 py-4 rounded-xl border-none bg-white dark:bg-white/5 text-nordic-dark dark:text-white shadow-soft placeholder-nordic-muted/60 focus:ring-2 focus:ring-mosque focus:bg-white dark:focus:bg-white/10 transition-all text-lg outline-none"
+            className="block w-full pl-12 pr-36 py-4 rounded-xl border-none bg-white dark:bg-white/5 text-nordic-dark dark:text-white shadow-soft placeholder-nordic-muted/60 focus:ring-2 focus:ring-mosque focus:bg-white dark:focus:bg-white/10 transition-all text-lg outline-none"
             placeholder={t('hero.searchPlaceholder')}
             type="text"
             value={searchInput}
-            onChange={(e) => setSearchInput(e.target.value)}
+            onChange={(e) => {
+              setSearchInput(e.target.value);
+            }}
           />
+          {/* Typing indicator */}
+          {isTyping && (
+            <div className="absolute inset-y-0 right-28 flex items-center pointer-events-none">
+              <span className="material-icons text-mosque text-lg animate-spin">refresh</span>
+            </div>
+          )}
           <button
             type="button"
-            onClick={() => updateParams({ q: searchInput })}
+            onClick={() => {
+              setIsTyping(false);
+              updateParams({ q: searchInput });
+            }}
             className="absolute inset-y-2 right-2 px-6 bg-mosque hover:bg-mosque/90 text-white font-medium rounded-lg transition-colors flex items-center justify-center shadow-lg shadow-mosque/20 cursor-pointer"
           >
             {t('hero.searchButton')}
